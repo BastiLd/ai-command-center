@@ -45,6 +45,8 @@ export function dataPaths(dataDir) {
     runDir: join(dataDir, 'run'),
     runFile: join(dataDir, 'run', 'server.json'),
     backupsDir: join(dataDir, 'backups'),
+    keysDir: join(dataDir, 'keys'),
+    masterKeyFile: join(dataDir, 'keys', 'master.key'),
   }
 }
 

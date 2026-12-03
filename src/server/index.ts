@@ -7,18 +7,24 @@ import { createApp } from './app'
 import { loadConfig } from './config'
 import { migrate, openDb } from './db'
 import { createLogger } from './logger'
+import { createToolRunner } from './tools/runner'
+import { Vault } from './vault/vault'
 import { VERSION } from './version'
 
 const config = loadConfig()
 const logger = createLogger(config.logLevel)
 const paths = dataPaths(config.dataDir)
-for (const dir of [paths.dbDir, paths.logsDir, paths.runDir, paths.backupsDir]) {
+for (const dir of [paths.dbDir, paths.logsDir, paths.runDir, paths.backupsDir, paths.keysDir]) {
   mkdirSync(dir, { recursive: true })
 }
 
 const db = openDb(paths.dbFile)
 const applied = migrate(db)
 if (applied.length) logger.info('migrations applied', { applied })
+
+const vault = new Vault(db, Vault.loadOrCreateMasterKey(paths.masterKeyFile))
+const runner = createToolRunner({ db, vault, logger, version: VERSION })
+setInterval(() => runner.pruneCache(), 3600_000).unref()
 
 const startedAt = Date.now()
 const shutdownToken = randomBytes(32).toString('hex')
@@ -33,6 +39,8 @@ const app = createApp({
   shutdownToken,
   getRemoteAddress: (c) => getConnInfo(c).remote.address,
   onShutdown: () => shutdown('api'),
+  vault,
+  runner,
 })
 
 const server = serve({ fetch: app.fetch, hostname: config.host, port: config.port }, (info) => {

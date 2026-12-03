@@ -4,6 +4,7 @@ import { requestPersistentStorage } from './os/persist'
 import { useWindows } from './os/windows'
 import { Backdrop } from './shell/Backdrop'
 import { CommandPalette } from './shell/CommandPalette'
+import { ConfirmDialog } from './shell/ConfirmDialog'
 import { DesktopShell } from './shell/DesktopShell'
 import { Dock } from './shell/Dock'
 import { Toaster } from './shell/Toaster'
@@ -29,6 +30,7 @@ export function App() {
         </div>
       </div>
       <CommandPalette />
+      <ConfirmDialog />
       <Toaster />
     </>
   )

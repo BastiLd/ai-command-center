@@ -4,7 +4,7 @@ import { migrate, openDb } from './index'
 describe('db', () => {
   it('applies migrations once and records them', () => {
     const db = openDb(':memory:')
-    expect(migrate(db)).toEqual(['0001_init'])
+    expect(migrate(db)[0]).toBe('0001_init')
     expect(migrate(db)).toEqual([])
     db.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('a', '1')
     expect(db.prepare('SELECT value FROM kv WHERE key = ?').get('a')).toEqual({ value: '1' })

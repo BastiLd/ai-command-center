@@ -8,6 +8,9 @@ import { csrf, hostCheck, securityHeaders } from './middleware/security'
 import { healthRoutes } from './routes/health'
 import { systemRoutes } from './routes/system'
 import { serveClient } from './static'
+import { keyRoutes, netRoutes, toolRoutes } from './routes/tools'
+import type { ToolRunner } from './tools/runner'
+import type { Vault } from './vault/vault'
 
 export interface AppDeps {
   config: Pick<Config, 'allowedHosts' | 'staticDir'>
@@ -18,6 +21,10 @@ export interface AppDeps {
   shutdownToken: string
   getRemoteAddress: (c: Context) => string | undefined
   onShutdown: () => void
+  vault: Vault
+  runner: ToolRunner
+  /** extra API routes mounted under /api (later phases) */
+  extraRoutes?: (app: Hono) => void
 }
 
 /** Builds the Hono app without side effects (testable via app.request()). */
@@ -30,6 +37,10 @@ export function createApp(deps: AppDeps) {
 
   app.route('/api/health', healthRoutes(deps.version))
   app.route('/api/system', systemRoutes(deps))
+  app.route('/api/tools', toolRoutes(deps.runner))
+  app.route('/api/keys', keyRoutes(deps.vault))
+  app.route('/api/net', netRoutes())
+  deps.extraRoutes?.(app)
   app.all('/api/*', (c) => apiError(c, 404, 'not_found', 'Unknown API endpoint'))
 
   app.use('*', serveClient(deps.config.staticDir))

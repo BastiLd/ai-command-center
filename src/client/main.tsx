@@ -8,6 +8,7 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { EDITION } from './lib/edition'
 import { registerCoreCommands } from './os/core-commands'
+import { registerInputCommands } from './tools/input-commands'
 import { syncDocumentWithSettings, watchSettingsFromOtherWindows } from './os/settings'
 import { PopoutShell } from './shell/PopoutShell'
 
@@ -15,6 +16,7 @@ document.documentElement.dataset.edition = EDITION
 syncDocumentWithSettings()
 watchSettingsFromOtherWindows()
 registerCoreCommands()
+registerInputCommands()
 
 const params = new URLSearchParams(location.search)
 const popout = params.get('popout')

@@ -14,23 +14,8 @@ export type AppCategory =
   | 'ai'
   | 'hobby'
 export type Capability = 'local' | 'api' | 'deeplink' | 'embed'
-export type InputKind =
-  | 'ipv4'
-  | 'ipv6'
-  | 'cidr'
-  | 'domain'
-  | 'url'
-  | 'email'
-  | 'md5'
-  | 'sha1'
-  | 'sha256'
-  | 'asn'
-  | 'username'
-  | 'mac'
-  | 'coordinates'
-  | 'text'
-  | 'file'
-  | 'image'
+export type { InputKind } from '@/shared/detect'
+import type { InputKind } from '@/shared/detect'
 
 export interface AppWindowProps {
   windowId: string

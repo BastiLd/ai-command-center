@@ -8,6 +8,8 @@ import { migrate, openDb } from './db'
 import { silentLogger } from './logger'
 import { hostname } from './middleware/security'
 import { isLoopback } from './routes/system'
+import { createToolRunner } from './tools/runner'
+import { Vault } from './vault/vault'
 
 function setup(overrides: Partial<AppDeps> = {}) {
   const staticDir = mkdtempSync(join(tmpdir(), 'acc-static-'))
@@ -17,7 +19,11 @@ function setup(overrides: Partial<AppDeps> = {}) {
   const db = openDb(':memory:')
   migrate(db)
   const onShutdown = vi.fn()
+  const vault = new Vault(db, Buffer.alloc(32, 7))
+  const runner = createToolRunner({ db, vault, logger: silentLogger, version: 't' })
   const app = createApp({
+    vault,
+    runner,
     config: { allowedHosts: [...DEFAULT_ALLOWED_HOSTS, 'box.example.ts.net'], staticDir },
     db,
     logger: silentLogger,
