@@ -5,6 +5,7 @@ import { getConnInfo } from '@hono/node-server/conninfo'
 import { dataPaths } from '../../scripts/lib/paths.mjs'
 import { ApprovalHub } from './ai/agent'
 import { createApp } from './app'
+import { credentialCount } from './auth'
 import { aiRoutes } from './routes/ai'
 import { dataRoutes } from './routes/data'
 import { audit } from './data/audit'
@@ -78,6 +79,8 @@ setInterval(() => void runAlertChecks(dataDeps).catch(() => {}), 15 * 60_000).un
 setTimeout(() => void runAlertChecks(dataDeps).catch(() => {}), 90_000).unref()
 
 const approvals = new ApprovalHub()
+// one-time code for registering the first passkey (shown by the launcher)
+const setupToken = randomBytes(4).toString('hex').toUpperCase()
 const startedAt = Date.now()
 const shutdownToken = randomBytes(32).toString('hex')
 let shuttingDown = false
@@ -93,6 +96,7 @@ const app = createApp({
   onShutdown: () => shutdown('api'),
   vault,
   runner,
+  auth: { setupToken },
   extraRoutes: (a) => {
     a.route('/api', dataRoutes(dataDeps))
     a.route(
@@ -113,6 +117,7 @@ const server = serve({ fetch: app.fetch, hostname: config.host, port: config.por
         version: VERSION,
         startedAt: new Date(startedAt).toISOString(),
         shutdownToken,
+        ...(credentialCount(db) === 0 ? { setupToken } : {}),
       },
       null,
       2,

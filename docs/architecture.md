@@ -254,3 +254,23 @@ Bis zum Passkey-Login (Phase 5) bindet der Server standardmäßig nur an `127.0.
 - **Vitest** mit zwei Projekten: `client` (jsdom, `src/client/**/*.test.{ts,tsx}`) und `node` (`src/server/**`, `src/shared/**`, `scripts/**`, `tooling/**` mit `*.test.{ts,mjs}`).
 - **Playwright** (`tests/e2e`), startet das gebaute Full-Build mit eigenem Temp-Datenordner auf Port 8421. Berichte und Ergebnisse unter `node_modules/.cache/playwright/`. Lokal kann ein installierter Browser statt des Playwright-Downloads genutzt werden: `PW_CHANNEL=chrome` (oder `msedge`).
 - **CI** (`.github/workflows/ci.yml`): Typecheck, Lint, Format, Unit-Tests, beide Builds, E2E sowie ein Docker-Build mit Smoke-Test. `pages.yml` veröffentlicht `dist/lite` auf GitHub Pages.
+
+## 12. Ausbau ab Phase 1 (Kurzüberblick)
+
+Der Vertrag oben beschreibt das Fundament; die späteren Phasen bauen darauf auf:
+
+| Bereich | Wo | Kern |
+|---|---|---|
+| Fenster-Engine | `src/client/os/windows.ts`, `geometry.ts`, `shell/Window.tsx` | Fokus-Reihenfolge statt z-Index-Zähler; Drag/Resize per Pointer Events und `transform`, Store-Schreibzugriff erst bei `pointerup`; Snap-Zonen und Kacheln als reine Funktionen |
+| Persistenz (Browser) | `os/persist.ts` (IndexedDB) | Sitzung `acc.session.v1`, Layouts `acc.layouts.v1`, eigene Tools, Dateien |
+| Befehle | `os/commands.ts` | Provider-Registry für Palette und KI; Eingabe-Erkennung in `shared/detect.ts` |
+| Tools | `shared/providers.ts`, `shared/adapters.ts`, `server/tools/runner.ts` | Adapter laufen im Server (mit Schlüssel, Cache, Limits) und – wenn `browser: true` – direkt in der Lite-Version |
+| KI | `server/ai/*`, `client/ai/*` | manuelle Agent-Schleife (Claude Messages API mit Streaming bzw. Ollama), SSE an den Client, Freigaben über `/api/ai/approve`, Datenfilter `server/ai/filter.ts` |
+| Daten | `server/data/*`, `server/routes/data.ts` | Verlauf, Hash-Ketten-Protokoll, Fallakten, Backups (`scripts/lib/backup-format.mjs`), Löschfristen |
+| Monitoring | `server/monitor/*` | Statusseiten, TLS, Internet, Tailscale, Homelab, Alarmregeln (Übergänge) und Kanäle |
+| Login | `server/auth.ts`, `client/auth/*` | Passkeys (SimpleWebAuthn), Sitzungs-Cookie (HttpOnly, SameSite=Strict), Einrichtungs-Code, Wiederherstellungs-Codes |
+| PWA | `vite.config.ts` (vite-plugin-pwa, injectManifest), `src/client/sw.ts` | Precache der Oberfläche, SPA-Fallback, Web-Push; API-Antworten werden nie gecacht |
+
+**Neue Server-Endpunkte:** `/api/tools/*`, `/api/keys/*`, `/api/net/*`, `/api/ai/*`, `/api/history`, `/api/audit*`, `/api/cases*`, `/api/data/*`, `/api/backups*`, `/api/devices`, `/api/homelab*`, `/api/status/*`, `/api/alerts*`, `/api/push/*`, `/api/auth/*`.
+
+**Zusätzliche Server-Konfiguration:** `ACC_OLLAMA_URL` (Standard `http://127.0.0.1:11434`); optionale Datei `<Datenordner>/config.env`, die der Launcher als Umgebungsvariablen übergibt.

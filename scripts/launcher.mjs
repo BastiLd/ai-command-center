@@ -177,6 +177,18 @@ function needsBuild() {
   return sources > built
 }
 
+/** Optional settings file <data>/config.env (KEY=VALUE lines), e.g. ACC_ALLOWED_HOSTS for Tailscale. */
+function readConfigEnv(p) {
+  const file = join(p.dataDir, 'config.env')
+  const out = {}
+  if (!existsSync(file)) return out
+  for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*(ACC_[A-Z_]+)\s*=\s*(.*?)\s*$/)
+    if (m) out[m[1]] = m[2].replace(/^"(.*)"$/, '$1')
+  }
+  return out
+}
+
 function readRunFile(p) {
   try {
     return JSON.parse(readFileSync(p.runFile, 'utf8'))
@@ -239,6 +251,7 @@ async function start(argv) {
   if (running) {
     const url = `http://localhost:${running.port}`
     say(`Läuft bereits: ${url} (PID ${running.pid})`)
+    if (running.setupToken) say(`Einrichtungs-Code für den ersten Passkey: ${running.setupToken}`)
     if (opts.browser) openBrowser(url)
     return
   }
@@ -251,7 +264,8 @@ async function start(argv) {
   }
 
   for (const dir of [p.logsDir, p.runDir]) mkdirSync(dir, { recursive: true })
-  const port = opts.port ?? Number(process.env.ACC_PORT || DEFAULT_PORT)
+  const fileEnv = readConfigEnv(p)
+  const port = opts.port ?? Number(process.env.ACC_PORT || fileEnv.ACC_PORT || DEFAULT_PORT)
   const log = openSync(p.serverLog, 'a')
   const child = spawn(process.execPath, [join(ROOT, 'dist', 'server', 'index.mjs')], {
     cwd: ROOT,
@@ -259,6 +273,7 @@ async function start(argv) {
     windowsHide: true,
     stdio: ['ignore', log, log],
     env: {
+      ...fileEnv,
       ...process.env,
       ACC_PORT: String(port),
       ACC_STATIC_DIR: process.env.ACC_STATIC_DIR || join(ROOT, 'dist', 'client'),
@@ -275,6 +290,8 @@ async function start(argv) {
       const url = `http://localhost:${port}`
       say(`Bereit: ${url}`)
       say(`Daten: ${p.dataDir}`)
+      const info = readRunFile(p)
+      if (info?.setupToken) say(`Einrichtungs-Code für den ersten Passkey: ${info.setupToken}`)
       if (opts.browser) openBrowser(url)
       return
     }
@@ -355,6 +372,20 @@ async function restore(argv) {
   say(`Wiederhergestellt (Stand ${createdAt}). Alte Dateien: *${suffix}`)
 }
 
+/** Emergency: removes all passkeys, sessions and recovery codes (server must be stopped). */
+async function resetAuth() {
+  const p = paths()
+  if (await runningServer(p)) fail('Der Server läuft – zuerst stop.bat ausführen.')
+  if (!existsSync(p.dbFile)) fail('Keine Datenbank gefunden.')
+  const { DatabaseSync } = await import('node:sqlite')
+  const db = new DatabaseSync(p.dbFile)
+  db.exec('DELETE FROM auth_credentials; DELETE FROM auth_sessions; DELETE FROM auth_recovery;')
+  db.close()
+  say(
+    'Alle Passkeys und Sitzungen entfernt. Beim nächsten Start gibt es einen neuen Einrichtungs-Code.',
+  )
+}
+
 const [command = 'start', ...rest] = process.argv.slice(2)
 switch (command) {
   case 'start':
@@ -373,6 +404,9 @@ switch (command) {
   case 'setup':
     setup()
     break
+  case 'reset-auth':
+    await resetAuth()
+    break
   case 'restore':
     await restore(rest)
     break
@@ -382,6 +416,6 @@ switch (command) {
     break
   default:
     fail(
-      `Unbekannter Befehl "${command}". Erlaubt: start | stop | restart | status | setup | restore <datei> | npm …`,
+      `Unbekannter Befehl "${command}". Erlaubt: start | stop | restart | status | setup | restore <datei> | reset-auth | npm …`,
     )
 }

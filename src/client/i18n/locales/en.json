@@ -789,6 +789,36 @@
       "apply": "Apply",
       "off": "Custom theme off",
       "hint": "The custom theme sits on top of the base theme and is loaded before the first paint."
+    },
+    "security": {
+      "title": "Security",
+      "description": "Passkeys, recovery codes, sessions",
+      "passkeys": "Passkeys",
+      "add": "Add passkey",
+      "added": "Passkey added",
+      "removeTitle": "Remove passkey?",
+      "noLogin": "No passkey set up yet – the app is only reachable via localhost.",
+      "passkeyHint": "A passkey only works for the address it was created on (now: {{host}}). Create another one on the Tailscale address.",
+      "recovery": "Recovery codes",
+      "regen": "Generate new codes",
+      "regenTitle": "Generate new recovery codes?",
+      "regenBody": "All previous codes become invalid.",
+      "recoveryHint": "Each code works once. Keep them safe.",
+      "sessions": "Sessions",
+      "logout": "Sign out",
+      "revokeAll": "Sign out all devices",
+      "revokeTitle": "End all sessions?",
+      "resetHint": "Emergency: stop the server and run “node scripts/launcher.mjs reset-auth” – removes all passkeys; the next start shows a new setup code."
+    },
+    "help": {
+      "title": "Help",
+      "description": "Manual, API keys, Tailscale, legal notes",
+      "docs": {
+        "manual": "Manual",
+        "keys": "API keys",
+        "tailscale": "Tailscale",
+        "legal": "Legal"
+      }
     }
   },
   "commands": {
@@ -1015,5 +1045,27 @@
       "max_tokens": "The answer was cut off (token limit).",
       "provider_error": "The AI provider reported an error."
     }
+  },
+  "auth": {
+    "setupIntro": "Welcome! First create a passkey. The setup code is shown in the start window (start.bat).",
+    "setupCode": "Setup code",
+    "deviceName": "Name (e.g. PC, phone)",
+    "createPasskey": "Create passkey",
+    "setupHint": "The passkey can be stored in Bitwarden, Windows Hello or on your phone, for example.",
+    "loginIntro": "Sign in with your passkey.",
+    "loginPasskey": "Sign in with passkey",
+    "useRecovery": "Use a recovery code",
+    "recoveryCode": "Recovery code",
+    "login": "Sign in",
+    "back": "Back",
+    "recoveryTitle": "Your recovery codes",
+    "recoveryHint": "Each code works once if you lose access to your passkey. Store them safely now (e.g. in Bitwarden) – they will not be shown again.",
+    "saved": "I have saved them"
+  },
+  "install": {
+    "title": "Install as an app",
+    "ios": "In Safari tap “Share”, then “Add to Home Screen”. On iPhone, push notifications only work in the installed app.",
+    "other": "Install AI Command Center as its own app – with a start menu entry and no browser bars.",
+    "button": "Install"
   }
 }

@@ -4,6 +4,7 @@ import { requestPersistentStorage } from './os/persist'
 import { useWindows } from './os/windows'
 import { Backdrop } from './shell/Backdrop'
 import { CommandPalette } from './shell/CommandPalette'
+import { InstallHint } from './shell/InstallHint'
 import { ConfirmDialog } from './shell/ConfirmDialog'
 import { Toaster } from './shell/Toaster'
 import { ShellRouter } from './shell/Shells'
@@ -18,6 +19,20 @@ export function App() {
     void useWindows.getState().hydrate()
     void useLayouts.getState().load()
     void requestPersistentStorage()
+    // PWA shortcuts: ?open=<app> or ?layout=<id>
+    const q = new URLSearchParams(location.search)
+    const open = q.get('open')
+    const layout = q.get('layout')
+    if (open || layout) {
+      void useWindows
+        .getState()
+        .hydrate()
+        .then(() => {
+          if (open) useWindows.getState().open(open)
+          if (layout) useLayouts.getState().apply(layout)
+          history.replaceState(null, '', location.pathname)
+        })
+    }
   }, [])
 
   return (
@@ -28,6 +43,7 @@ export function App() {
         <ShellRouter />
       </div>
       <CommandPalette />
+      <InstallHint />
       <ConfirmDialog />
       <Toaster />
     </>

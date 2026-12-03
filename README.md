@@ -1,37 +1,43 @@
 # AI Command Center
 
-Ein Web-Desktop („Web-OS“) für OSINT-Recherche, Security-Checks und Homelab-Verwaltung – für **eine Person**, auf die eigenen Konten, Geräte, IPs und Domains ausgerichtet.
+Ein Web-Desktop („Web-OS“) für OSINT-Recherche, Security-Checks und Homelab-Verwaltung – für **eine Person**, ausgerichtet auf die eigenen Konten, Geräte, IPs und Domains.
 
-> **Stand:** Phase 0 (Fundament) von v1.0. Fenster-Engine, Tools, KI und PWA folgen in den Phasen 1–5.
+- **Vier Oberflächen** auf einem gemeinsamen Zustand: Desktop (freie Fenster, Einrasten, automatisches Kacheln, 4 Arbeitsbereiche), Kontrollzentrum (Widgets), Hybrid, KI-Chat
+- **Über 30 Apps**: Lookup mit Typ-Erkennung, IP-Analyse, DNS & Mail-Sicherheit, Zertifikate, Webarchiv, URL-Check, Datei-Check, Leak-Check, Schwachstellen (NVD/KEV), EXIF, Werkzeugkasten, Link-Launcher mit eigenen Tools, Netz-Tools, Flugradar, Geo & Sonne, Fallakten, Verlauf, Dateien, Protokoll, Backups, Geräte, Homelab, Status, Alarme, Theme-Editor …
+- **KI-Assistent**: Claude (Sonnet 5.5 Standard) oder lokal Ollama, mit Werkzeugzugriff, Rechte-Modi, Datenfilter, Merkzettel und Budget
+- **Sicherheit**: Passkey-Login (Bitwarden-kompatibel), verschlüsselter Schlüsselbund, fälschungssicheres Protokoll, strenge CSP, verschlüsselte Backups
+- **PWA**: installierbar auf PC, Android und iPhone, Offline-Oberfläche, Web-Push
+
+> Dokumentation: [Handbuch](docs/handbuch.md) · [API-Schlüssel](docs/api-schluessel.md) · [Tailscale-HTTPS](docs/tailscale.md) · [Rechtliche Hinweise (AT)](docs/rechtliches.md) · [Architektur](docs/architecture.md) · [Entscheidungen](docs/adr/) · [Änderungen](CHANGELOG.md)
 
 ## Editionen
 
 | Edition | Wo | Inhalt |
 |---|---|---|
-| **Vollversion** | lokal per `start.bat` oder per Docker am Homeserver | alles, mit Backend (API-Proxy, KI, Verlauf, Alarme) |
-| **Lite** | GitHub Pages | nur, was ohne Backend geht: lokale Werkzeuge, Deep-Links, schlüssellose Dienste |
+| **Vollversion** | lokal per `start.bat` oder per Docker am Homeserver | alles, mit Backend |
+| **Lite** | [GitHub Pages](https://bastild.github.io/ai-command-center/) | nur, was ohne Backend geht: lokale Werkzeuge, Deep-Links, schlüssellose Dienste mit CORS – keine KI, keine Schlüssel |
 
 ## Schnellstart (Windows)
 
 Voraussetzung: [Node.js](https://nodejs.org) 24 oder neuer.
 
-- **Starten:** `start.bat` doppelklicken. Beim ersten Mal werden Abhängigkeiten installiert und die App gebaut; danach öffnet sich der Browser auf <http://localhost:8420>.
-- **Beenden:** `stop.bat`.
-- Weitere Befehle: `node scripts/launcher.mjs status | restart | setup`, `start.bat --rebuild`, `start.bat --port 9000`, `start.bat --no-browser`.
+1. `start.bat` doppelklicken. Beim ersten Mal werden Abhängigkeiten installiert und die App gebaut; danach öffnet sich <http://localhost:8420>.
+2. Das Start-Fenster zeigt einen **Einrichtungs-Code** – damit legst du deinen ersten Passkey an und bekommst Wiederherstellungs-Codes.
+3. Beenden mit `stop.bat`.
 
-Daten (Datenbank, Logs, später Schlüssel und Backups) liegen **nie** im Projektordner, sondern unter `%LOCALAPPDATA%\AI-Command-Center` (änderbar mit `ACC_DATA_DIR`).
+Weitere Befehle (`node scripts/launcher.mjs …`): `status`, `restart`, `setup`, `restore <datei.accbak>`, `reset-auth`, `npm <args>`. Optionen für `start.bat`: `--rebuild`, `--port 9000`, `--no-browser`.
+
+Daten (Datenbank, Schlüssel, Logs, Backups) liegen **nie** im Projektordner, sondern unter `%LOCALAPPDATA%\AI-Command-Center` (änderbar mit `ACC_DATA_DIR`). Einstellungen für den Server können dort in `config.env` stehen (z.B. `ACC_ALLOWED_HOSTS`).
 
 ### Projekt in OneDrive
 
-Liegt der Ordner in OneDrive, legt der Launcher `node_modules` und `dist` als Verzeichnis-Verknüpfung (Junction) nach `C:\dev\ai-command-center.local\` (änderbar mit `ACC_LOCAL_DIR`), damit OneDrive sie nicht synchronisiert.
-
-**Wichtig:** npm ersetzt eine verknüpfte `node_modules` beim Installieren durch einen echten Ordner. Deshalb npm-Befehle, die Pakete ändern, dort immer über den Launcher ausführen:
+Liegt der Ordner in OneDrive, legt der Launcher `node_modules` und `dist` als Verzeichnis-Verknüpfung nach `C:\dev\ai-command-center.local\`. npm ersetzt eine verknüpfte `node_modules` beim Installieren durch einen echten Ordner – Paketänderungen deshalb dort immer über den Launcher:
 
 ```powershell
 node scripts/launcher.mjs npm install <paket>
 ```
 
-Der Launcher führt npm im lokalen Ordner aus, kopiert `package.json`/`package-lock.json` zurück und verschiebt einen versehentlich angelegten `node_modules`-Ordner bei jedem Start automatisch wieder aus OneDrive heraus.
+Siehe [ADR 0002](docs/adr/0002-onedrive-und-node-modules.md) und [ADR 0003](docs/adr/0003-arbeitsklon-ausserhalb-onedrive.md).
 
 ## Homeserver (Docker)
 
@@ -39,7 +45,7 @@ Der Launcher führt npm im lokalen Ordner aus, kopiert `package.json`/`package-l
 docker compose up -d
 ```
 
-Die App lauscht nur auf `127.0.0.1:8420` des Servers. Von unterwegs per Tailscale: `tailscale serve --bg 8420` und den Tailscale-Namen in `ACC_ALLOWED_HOSTS` eintragen. Optionaler Speedtest: `docker compose --profile speedtest up -d`.
+Die App lauscht nur auf `127.0.0.1:8420`. Von unterwegs per Tailscale: siehe [Tailscale-HTTPS](docs/tailscale.md). Optionaler Speedtest: `docker compose --profile speedtest up -d`.
 
 ## Entwicklung
 
@@ -50,20 +56,20 @@ Die App lauscht nur auf `127.0.0.1:8420` des Servers. Von unterwegs per Tailscal
 | `npm run build` / `build:lite` | Vollversion nach `dist/client` + `dist/server`, Lite nach `dist/lite` |
 | `npm run typecheck` / `lint` / `format` | Prüfungen und Formatierung |
 | `npm test` | Unit-Tests (Vitest, Client + Node) |
-| `npm run test:e2e` | Browser-Tests (Playwright) gegen das gebaute Full-Build. Lokal ohne Browser-Download: `PW_CHANNEL=chrome` |
-
-Architektur und Schnittstellen: [docs/architecture.md](docs/architecture.md) · Entscheidungen: [docs/adr/](docs/adr/).
+| `npm run test:e2e` | Browser-Tests (Playwright). Lokal ohne Browser-Download: `PW_CHANNEL=chrome` |
+| `node tooling/make-icons.mjs` | PWA-Icons aus dem SVG neu erzeugen |
 
 ## Sicherheit
 
-- Der Server bindet standardmäßig nur an `127.0.0.1` und lässt nur bekannte Hostnamen zu (Schutz gegen DNS-Rebinding).
-- Zustandsändernde Anfragen brauchen den Header `X-ACC-Request: 1` und einen passenden `Origin` (CSRF-Schutz).
-- Strenge Content-Security-Policy, keine eingebetteten fremden Seiten.
-- Ergebnisse externer Dienste gelten als nicht vertrauenswürdig und werden nur als Text dargestellt.
+- Server bindet standardmäßig an `127.0.0.1`, akzeptiert nur bekannte Hostnamen (DNS-Rebinding-Schutz), CSRF-Header für schreibende Anfragen, strenge Content-Security-Policy.
+- Ohne eingerichteten Passkey ist die API nur über `localhost` erreichbar; danach braucht jede Anfrage eine Sitzung.
+- API-Schlüssel AES-256-GCM-verschlüsselt, Hauptschlüssel getrennt von der Datenbank; Backups mit eigener Passphrase (scrypt + AES-256-GCM).
+- Ergebnisse externer Dienste gelten als nicht vertrauenswürdig (nur als Text dargestellt, für die KI markiert).
+- Netz-Tools nur zur Erkennung (kein Exploit, kein Brute-Force), Warnung bei fremden Zielen.
 
 ## Rechtliches
 
-Die App ist für **eigene** Systeme, Konten und Domains gedacht. Netz-Scans fremder Systeme, Recherchen über Dritte und das Mitschneiden von Funk können rechtlich problematisch sein. Nutzungsbedingungen der angebundenen Dienste (z.B. „nur nicht-kommerziell“) gelten zusätzlich.
+Die App ist für **eigene** Systeme, Konten und Domains gedacht. Details und Grenzen: [Rechtliche Hinweise (Österreich)](docs/rechtliches.md) – kein Rechtsrat.
 
 ## Lizenz
 

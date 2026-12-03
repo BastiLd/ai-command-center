@@ -1,7 +1,9 @@
 import { about } from '@/client/apps/about'
 import { aiChat } from '@/client/apps/ai-chat'
 import { hash } from '@/client/apps/hash'
+import { help } from '@/client/apps/help'
 import { layouts } from '@/client/apps/layouts'
+import { security } from '@/client/apps/security'
 import { settings } from '@/client/apps/settings'
 import { lookup } from '@/client/apps/lookup'
 import { ipIntel } from '@/client/apps/ip-intel'
@@ -63,7 +65,9 @@ export const APPS: readonly AppManifest[] = [
   backups,
   themeEditor,
   layouts,
+  security,
   settings,
+  help,
   about,
 ]
 

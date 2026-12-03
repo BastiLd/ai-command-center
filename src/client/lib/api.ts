@@ -16,6 +16,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`/api${path}`, { ...init, headers })
   const body: unknown = await res.json().catch(() => null)
   if (!res.ok) {
+    if (res.status === 401) window.dispatchEvent(new Event('acc:login-required'))
     const err = (body as { error?: { code?: string; message?: string } } | null)?.error
     throw new ApiError(res.status, err?.code ?? 'http_error', err?.message ?? res.statusText)
   }

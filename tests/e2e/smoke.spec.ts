@@ -180,3 +180,20 @@ test('presentation mode blurs sensitive values', async ({ page }) => {
   await page.getByTestId('toggle-presentation').click()
   await expect(page.locator('html')).toHaveAttribute('data-presentation', 'on')
 })
+
+test('PWA manifest, service worker and help are served', async ({ page, request }) => {
+  const manifest = await (await request.get('/manifest.webmanifest')).json()
+  expect(manifest.name).toBe('AI Command Center')
+  expect(manifest.icons.some((i: { purpose?: string }) => i.purpose === 'maskable')).toBe(true)
+  const sw = await request.get('/sw.js')
+  expect(sw.status()).toBe(200)
+  expect(sw.headers()['cache-control']).toBe('no-cache')
+  await page.goto('/')
+  await openApp(page, 'hilfe')
+  await expect(page.locator('[data-window="help"]')).toContainText('Die vier Oberflächen')
+})
+
+test('auth status: local and open before the first passkey', async ({ request }) => {
+  const s = await (await request.get('/api/auth/status')).json()
+  expect(s).toMatchObject({ setup: true, local: true, authenticated: true })
+})

@@ -789,6 +789,36 @@
       "apply": "Übernehmen",
       "off": "Eigenes Theme aus",
       "hint": "Das eigene Theme liegt über dem Basis-Theme und wird schon vor dem ersten Bildaufbau geladen."
+    },
+    "security": {
+      "title": "Sicherheit",
+      "description": "Passkeys, Wiederherstellungs-Codes, Sitzungen",
+      "passkeys": "Passkeys",
+      "add": "Passkey hinzufügen",
+      "added": "Passkey hinzugefügt",
+      "removeTitle": "Passkey entfernen?",
+      "noLogin": "Noch kein Passkey eingerichtet – die App ist nur über localhost erreichbar.",
+      "passkeyHint": "Ein Passkey gilt nur für die Adresse, auf der er angelegt wurde (jetzt: {{host}}). Für die Tailscale-Adresse dort einen eigenen anlegen.",
+      "recovery": "Wiederherstellungs-Codes",
+      "regen": "Neue Codes erzeugen",
+      "regenTitle": "Neue Wiederherstellungs-Codes?",
+      "regenBody": "Alle bisherigen Codes werden ungültig.",
+      "recoveryHint": "Jeder Code funktioniert einmal. Gut aufbewahren.",
+      "sessions": "Sitzungen",
+      "logout": "Abmelden",
+      "revokeAll": "Alle Geräte abmelden",
+      "revokeTitle": "Alle Sitzungen beenden?",
+      "resetHint": "Notfall: Server stoppen und „node scripts/launcher.mjs reset-auth“ ausführen – entfernt alle Passkeys; beim nächsten Start gibt es einen neuen Einrichtungs-Code."
+    },
+    "help": {
+      "title": "Hilfe",
+      "description": "Handbuch, API-Schlüssel, Tailscale, Rechtliches",
+      "docs": {
+        "manual": "Handbuch",
+        "keys": "API-Schlüssel",
+        "tailscale": "Tailscale",
+        "legal": "Rechtliches"
+      }
     }
   },
   "commands": {
@@ -1015,5 +1045,27 @@
       "max_tokens": "Die Antwort wurde abgeschnitten (Token-Limit).",
       "provider_error": "Der KI-Anbieter meldet einen Fehler."
     }
+  },
+  "auth": {
+    "setupIntro": "Willkommen! Lege zuerst einen Passkey an. Den Einrichtungs-Code zeigt das Start-Fenster (start.bat) an.",
+    "setupCode": "Einrichtungs-Code",
+    "deviceName": "Name (z.B. PC, Handy)",
+    "createPasskey": "Passkey anlegen",
+    "setupHint": "Der Passkey kann z.B. in Bitwarden, Windows Hello oder am Handy gespeichert werden.",
+    "loginIntro": "Melde dich mit deinem Passkey an.",
+    "loginPasskey": "Mit Passkey anmelden",
+    "useRecovery": "Wiederherstellungs-Code verwenden",
+    "recoveryCode": "Wiederherstellungs-Code",
+    "login": "Anmelden",
+    "back": "Zurück",
+    "recoveryTitle": "Deine Wiederherstellungs-Codes",
+    "recoveryHint": "Jeder Code funktioniert einmal, falls du keinen Zugriff auf deinen Passkey hast. Jetzt sicher aufbewahren (z.B. in Bitwarden) – sie werden nicht noch einmal angezeigt.",
+    "saved": "Ich habe sie gespeichert"
+  },
+  "install": {
+    "title": "Als App installieren",
+    "ios": "Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Push-Benachrichtigungen gibt es am iPhone nur in der installierten App.",
+    "other": "Installiere AI Command Center als eigene App – mit Startmenü-Eintrag und ohne Browser-Leisten.",
+    "button": "Installieren"
   }
 }

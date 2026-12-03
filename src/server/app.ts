@@ -8,6 +8,7 @@ import { csrf, hostCheck, securityHeaders } from './middleware/security'
 import { healthRoutes } from './routes/health'
 import { systemRoutes } from './routes/system'
 import { serveClient } from './static'
+import { authGuard, authRoutes, type AuthState } from './auth'
 import { audit } from './data/audit'
 import { keyRoutes, netRoutes, toolRoutes } from './routes/tools'
 import type { ToolRunner } from './tools/runner'
@@ -26,6 +27,8 @@ export interface AppDeps {
   runner: ToolRunner
   /** extra API routes mounted under /api (later phases) */
   extraRoutes?: (app: Hono) => void
+  /** passkey login (omitted in unit tests = open API) */
+  auth?: AuthState
 }
 
 /** Builds the Hono app without side effects (testable via app.request()). */
@@ -35,6 +38,10 @@ export function createApp(deps: AppDeps) {
   app.use('*', securityHeaders())
   app.use('*', hostCheck(deps.config.allowedHosts))
   app.use('*', csrf(deps.config.allowedHosts))
+  if (deps.auth) {
+    app.use('*', authGuard(deps.db))
+    app.route('/api/auth', authRoutes(deps.db, deps.auth))
+  }
 
   app.route('/api/health', healthRoutes(deps.version))
   app.route('/api/system', systemRoutes(deps))

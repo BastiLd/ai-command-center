@@ -62,7 +62,10 @@ export function serveClient(staticDir: string): MiddlewareHandler {
       }
     }
 
-    const isIndex = file === join(root, 'index.html')
+    // index.html, the service worker and the manifest must always be revalidated (app updates)
+    const isIndex =
+      file === join(root, 'index.html') ||
+      ['/sw.js', '/manifest.webmanifest', '/theme-boot.js'].includes(rel)
     const isHashed = rel.startsWith('/assets/')
     c.header('Content-Type', TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream')
     c.header(
