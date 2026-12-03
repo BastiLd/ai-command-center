@@ -3,9 +3,6 @@ dist
 .git
 .github
 tests
-docs
-*.md
-!README.md
-run
-logs
-data
+/run
+/logs
+/data
