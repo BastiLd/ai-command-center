@@ -1,4 +1,13 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { join } from 'node:path'
 import { sealBackup } from '../../../scripts/lib/backup-format.mjs'
 import type { Db } from '../db'
@@ -16,7 +25,13 @@ export interface BackupSettings {
   lastError: string | null
 }
 
-export const DEFAULT_BACKUP: BackupSettings = { enabled: true, copyDirs: [], keep: 14, lastRun: null, lastError: null }
+export const DEFAULT_BACKUP: BackupSettings = {
+  enabled: true,
+  copyDirs: [],
+  keep: 14,
+  lastRun: null,
+  lastError: null,
+}
 export const BACKUP_KEY = 'backup.settings'
 export const PASSPHRASE_KEY = 'backup-passphrase'
 
@@ -28,7 +43,8 @@ export interface BackupDeps {
   masterKeyFile: string
 }
 
-const stamp = () => new Date().toISOString().replace(/[-:]/g, '').replace(/\..+$/, '').replace('T', '-')
+const stamp = () =>
+  new Date().toISOString().replace(/[-:]/g, '').replace(/\..+$/, '').replace('T', '-')
 
 export function listBackups(dir: string) {
   if (!existsSync(dir)) return []
@@ -56,10 +72,18 @@ export function snapshot(db: Db, dir: string): string {
 export function buildBundle(deps: BackupDeps, snapshotFile: string): Buffer | null {
   const pass = deps.vault.get(PASSPHRASE_KEY)
   if (!pass) return null
-  return sealBackup(readFileSync(snapshotFile), Buffer.from(readFileSync(deps.masterKeyFile, 'utf8').trim(), 'base64'), pass)
+  return sealBackup(
+    readFileSync(snapshotFile),
+    Buffer.from(readFileSync(deps.masterKeyFile, 'utf8').trim(), 'base64'),
+    pass,
+  )
 }
 
-export function runBackup(deps: BackupDeps): { snapshot: string; copies: string[]; encrypted: boolean } {
+export function runBackup(deps: BackupDeps): {
+  snapshot: string
+  copies: string[]
+  encrypted: boolean
+} {
   const s = kvGet(deps.db, BACKUP_KEY, DEFAULT_BACKUP)
   try {
     const snap = snapshot(deps.db, deps.backupsDir)

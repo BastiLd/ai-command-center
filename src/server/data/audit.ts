@@ -16,12 +16,20 @@ function hashOf(prev: string, ts: string, actor: string, action: string, detail:
   return createHash('sha256').update(`${prev}\n${ts}\n${actor}\n${action}\n${detail}`).digest('hex')
 }
 
-export function audit(db: Db, actor: AuditActor, action: string, detail: Record<string, unknown> = {}): void {
-  const last = db.prepare('SELECT hash FROM audit ORDER BY id DESC LIMIT 1').get() as { hash: string } | undefined
+export function audit(
+  db: Db,
+  actor: AuditActor,
+  action: string,
+  detail: Record<string, unknown> = {},
+): void {
+  const last = db.prepare('SELECT hash FROM audit ORDER BY id DESC LIMIT 1').get() as
+    { hash: string } | undefined
   const prev = last?.hash ?? kvGet(db, ANCHOR_KEY, { hash: GENESIS }).hash
   const ts = new Date().toISOString()
   const d = JSON.stringify(detail)
-  db.prepare('INSERT INTO audit (ts, actor, action, detail, prev_hash, hash) VALUES (?, ?, ?, ?, ?, ?)').run(ts, actor, action, d, prev, hashOf(prev, ts, actor, action, d))
+  db.prepare(
+    'INSERT INTO audit (ts, actor, action, detail, prev_hash, hash) VALUES (?, ?, ?, ?, ?, ?)',
+  ).run(ts, actor, action, d, prev, hashOf(prev, ts, actor, action, d))
 }
 
 export interface VerifyResult {
@@ -32,11 +40,20 @@ export interface VerifyResult {
 
 export function verifyAudit(db: Db): VerifyResult {
   let prev = kvGet(db, ANCHOR_KEY, { hash: GENESIS }).hash
-  const rows = db.prepare('SELECT id, ts, actor, action, detail, prev_hash, hash FROM audit ORDER BY id').all() as {
-    id: number; ts: string; actor: string; action: string; detail: string; prev_hash: string; hash: string
+  const rows = db
+    .prepare('SELECT id, ts, actor, action, detail, prev_hash, hash FROM audit ORDER BY id')
+    .all() as {
+    id: number
+    ts: string
+    actor: string
+    action: string
+    detail: string
+    prev_hash: string
+    hash: string
   }[]
   for (const r of rows) {
-    if (r.prev_hash !== prev || hashOf(prev, r.ts, r.actor, r.action, r.detail) !== r.hash) return { ok: false, checked: rows.length, brokenAt: r.id }
+    if (r.prev_hash !== prev || hashOf(prev, r.ts, r.actor, r.action, r.detail) !== r.hash)
+      return { ok: false, checked: rows.length, brokenAt: r.id }
     prev = r.hash
   }
   return { ok: true, checked: rows.length }
@@ -45,7 +62,9 @@ export function verifyAudit(db: Db): VerifyResult {
 /** Removes entries older than `days`, re-anchoring the chain on the last removed hash. */
 export function pruneAudit(db: Db, days: number): number {
   const cutoff = new Date(Date.now() - days * 86_400_000).toISOString()
-  const last = db.prepare('SELECT hash FROM audit WHERE ts < ? ORDER BY id DESC LIMIT 1').get(cutoff) as { hash: string } | undefined
+  const last = db
+    .prepare('SELECT hash FROM audit WHERE ts < ? ORDER BY id DESC LIMIT 1')
+    .get(cutoff) as { hash: string } | undefined
   if (!last) return 0
   db.exec('BEGIN')
   try {
