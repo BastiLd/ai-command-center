@@ -6,9 +6,9 @@ dist/
 .env.local
 .env.*.local
 *.local.json
-run/
-logs/
-data/
+/run/
+/logs/
+/data/
 *.db
 *.db-wal
 *.db-shm
