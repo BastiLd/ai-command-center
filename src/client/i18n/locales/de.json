@@ -1,0 +1,83 @@
+{
+  "app": {
+    "name": "AI Command Center",
+    "tagline": "Web-Desktop für OSINT, Security-Checks und Homelab"
+  },
+  "common": {
+    "close": "Schließen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "loading": "Lädt …",
+    "error": "Fehler",
+    "unknown": "unbekannt",
+    "edition": {
+      "full": "Vollversion",
+      "lite": "Lite"
+    }
+  },
+  "shell": {
+    "topbar": {
+      "nextTheme": "Nächstes Theme",
+      "language": "Sprache wechseln",
+      "openSettings": "Einstellungen öffnen"
+    },
+    "desktop": {
+      "label": "Desktop",
+      "apps": "Apps",
+      "empty": "Öffne eine App über die Symbole links. Verschieben, Einrasten und Kacheln kommen in Phase 1."
+    },
+    "window": {
+      "close": "Fenster schließen",
+      "loading": "App wird geladen …",
+      "failed": "Die App konnte nicht geladen werden."
+    }
+  },
+  "settings": {
+    "theme": "Theme",
+    "language": "Sprache",
+    "motion": "Bewegung & Effekte",
+    "motionLevels": {
+      "off": "Aus",
+      "subtle": "Dezent",
+      "full": "Voll"
+    },
+    "motionHint": "„Aus“ schaltet alle Animationen ab. Ohne gespeicherte Wahl folgt die App der Systemeinstellung „Bewegung reduzieren“.",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    }
+  },
+  "apps": {
+    "settings": {
+      "title": "Einstellungen",
+      "description": "Theme, Sprache und Effekte"
+    },
+    "hash": {
+      "title": "Hash-Rechner",
+      "description": "SHA-Prüfsummen lokal im Browser berechnen",
+      "modeText": "Text",
+      "modeFile": "Datei",
+      "textPlaceholder": "Text eingeben …",
+      "chooseFile": "Datei wählen",
+      "dropHint": "oder hierher ziehen – die Datei verlässt dein Gerät nicht.",
+      "fileInfo": "{{name}} · {{size}}",
+      "empty": "Noch keine Eingabe.",
+      "computing": "Berechne …",
+      "localNote": "Alles wird lokal per WebCrypto berechnet. MD5 folgt mit den Utilities in Phase 2."
+    },
+    "about": {
+      "title": "Über",
+      "description": "Version, Edition und Server-Status",
+      "version": "Version",
+      "edition": "Edition",
+      "backend": "Backend",
+      "backendOk": "erreichbar",
+      "backendDown": "nicht erreichbar",
+      "backendNone": "keins (Lite-Version)",
+      "node": "Node.js",
+      "platform": "Plattform",
+      "uptime": "Laufzeit",
+      "liteNote": "Die Lite-Version läuft komplett im Browser: lokale Werkzeuge, Deep-Links und schlüssellose Dienste. Keine KI, keine API-Schlüssel."
+    }
+  }
+}

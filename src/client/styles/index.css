@@ -1,0 +1,217 @@
+@import 'tailwindcss';
+
+/* ── Tailwind mapping: utilities read the semantic tokens of the active theme ── */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-glass: var(--surface-glass);
+
+  --color-line-subtle: var(--border-subtle);
+  --color-line: var(--border-default);
+  --color-line-strong: var(--border-strong);
+
+  --color-fg: var(--text-primary);
+  --color-fg-2: var(--text-secondary);
+  --color-fg-3: var(--text-tertiary);
+  --color-on-accent: var(--text-on-accent);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-text: var(--accent-text);
+
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
+
+  --radius-control: var(--r-control);
+  --radius-window: var(--r-window);
+  --radius-tile: var(--r-tile);
+  --radius-panel: var(--r-panel);
+
+  --shadow-window: var(--elev-window);
+  --shadow-popover: var(--elev-popover);
+
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+}
+
+/* ── Layer 3: component tokens (themes may override) + motion tokens ── */
+:root {
+  --r-control: 7px;
+  --r-window: 12px;
+  --r-tile: 14px;
+  --r-panel: 18px;
+  --window-titlebar-h: 34px;
+  --topbar-h: 32px;
+  --dock-height: 56px;
+  --dock-blur: 24px;
+  --shell-gap: 8px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --stagger: 30ms;
+  --grain: 0;
+}
+
+[data-motion='off'] {
+  --dur-1: 0ms;
+  --dur-2: 0ms;
+  --dur-3: 0ms;
+  --stagger: 0ms;
+}
+
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation-duration: 0ms !important;
+  transition-duration: 0ms !important;
+}
+
+/* ── Base ── */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  ::selection {
+    background: var(--selection);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: default;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-code);
+  }
+}
+
+@utility tnum {
+  font-feature-settings: 'tnum';
+}
+
+@utility chrome-ui {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@utility glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--dock-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--dock-blur)) saturate(140%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--surface-2);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ── Theme background layer (CSS only; the WebGL layer comes with the effects phase) ── */
+.acc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--bg);
+}
+
+[data-theme='midnight-indigo'] .acc-backdrop,
+[data-theme='mono-paper-dark'] .acc-backdrop {
+  background-image:
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+
+[data-theme='aurora-glass'] .acc-backdrop {
+  background:
+    radial-gradient(60% 50% at 20% 20%, oklch(0.55 0.14 195 / 0.35), transparent 70%),
+    radial-gradient(50% 45% at 80% 30%, oklch(0.5 0.16 290 / 0.3), transparent 70%),
+    radial-gradient(60% 50% at 50% 90%, oklch(0.55 0.13 150 / 0.22), transparent 70%), var(--bg);
+}
+
+[data-theme='terminal'] .acc-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0) 0,
+    rgb(0 0 0 / 0) 2px,
+    rgb(0 0 0 / 0.18) 3px
+  );
+}
+
+.acc-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── View Transition: theme reveal (circle is animated from JS) ── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ── Window open animation (Phase 0 placeholder; the window engine replaces it) ── */
+@keyframes acc-window-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+
+.acc-window-in {
+  animation: acc-window-in var(--dur-2) var(--ease-out);
+}

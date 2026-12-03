@@ -1,0 +1,27 @@
+# Dependencies and build output (junctions to C:\dev\… on OneDrive machines)
+node_modules/
+dist/
+
+# Local / private
+.env.local
+.env.*.local
+*.local.json
+run/
+logs/
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Test output
+test-results/
+playwright-report/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

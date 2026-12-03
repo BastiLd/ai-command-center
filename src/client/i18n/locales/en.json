@@ -1,0 +1,83 @@
+{
+  "app": {
+    "name": "AI Command Center",
+    "tagline": "Web desktop for OSINT, security checks and homelab"
+  },
+  "common": {
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "loading": "Loading …",
+    "error": "Error",
+    "unknown": "unknown",
+    "edition": {
+      "full": "Full",
+      "lite": "Lite"
+    }
+  },
+  "shell": {
+    "topbar": {
+      "nextTheme": "Next theme",
+      "language": "Switch language",
+      "openSettings": "Open settings"
+    },
+    "desktop": {
+      "label": "Desktop",
+      "apps": "Apps",
+      "empty": "Open an app from the icons on the left. Moving, snapping and tiling arrive in phase 1."
+    },
+    "window": {
+      "close": "Close window",
+      "loading": "Loading app …",
+      "failed": "The app could not be loaded."
+    }
+  },
+  "settings": {
+    "theme": "Theme",
+    "language": "Language",
+    "motion": "Motion & effects",
+    "motionLevels": {
+      "off": "Off",
+      "subtle": "Subtle",
+      "full": "Full"
+    },
+    "motionHint": "“Off” disables all animations. Without a saved choice the app follows the system “reduce motion” setting.",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English"
+    }
+  },
+  "apps": {
+    "settings": {
+      "title": "Settings",
+      "description": "Theme, language and effects"
+    },
+    "hash": {
+      "title": "Hash calculator",
+      "description": "Compute SHA checksums locally in the browser",
+      "modeText": "Text",
+      "modeFile": "File",
+      "textPlaceholder": "Enter text …",
+      "chooseFile": "Choose file",
+      "dropHint": "or drop it here – the file never leaves your device.",
+      "fileInfo": "{{name}} · {{size}}",
+      "empty": "No input yet.",
+      "computing": "Computing …",
+      "localNote": "Everything is computed locally via WebCrypto. MD5 follows with the utilities in phase 2."
+    },
+    "about": {
+      "title": "About",
+      "description": "Version, edition and server status",
+      "version": "Version",
+      "edition": "Edition",
+      "backend": "Backend",
+      "backendOk": "reachable",
+      "backendDown": "unreachable",
+      "backendNone": "none (lite edition)",
+      "node": "Node.js",
+      "platform": "Platform",
+      "uptime": "Uptime",
+      "liteNote": "The lite edition runs entirely in the browser: local tools, deep links and keyless services. No AI, no API keys."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Homeserver setup. Start:  docker compose up -d
+# With the optional speed test:  docker compose --profile speedtest up -d
+services:
+  acc:
+    build: .
+    image: ai-command-center:latest
+    restart: unless-stopped
+    # Only reachable from the host itself. Expose it to your tailnet with `tailscale serve`.
+    ports:
+      - '127.0.0.1:8420:8420'
+    environment:
+      # e.g. your-server.your-tailnet.ts.net (comma separated)
+      ACC_ALLOWED_HOSTS: ${ACC_ALLOWED_HOSTS:-}
+      ACC_LOG_LEVEL: ${ACC_LOG_LEVEL:-info}
+    volumes:
+      - acc-data:/data
+
+  librespeed:
+    image: lscr.io/linuxserver/librespeed:latest
+    profiles: ['speedtest']
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Vienna}
+    ports:
+      - '127.0.0.1:8421:80'
+
+volumes:
+  acc-data:
