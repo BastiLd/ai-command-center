@@ -74,6 +74,20 @@
         "shell": "Interface",
         "ai": "AI"
       }
+    },
+    "modes": {
+      "label": "Interface",
+      "desktop": "Desktop",
+      "control": "Control center",
+      "hybrid": "Hybrid",
+      "chat": "AI chat"
+    },
+    "control": {
+      "title": "Control center",
+      "edit": "Edit",
+      "done": "Done",
+      "add": "Widget",
+      "resize": "Resize"
     }
   },
   "settings": {
@@ -494,6 +508,10 @@
       "paste": "Paste key",
       "saved": "Key for {{name}} saved",
       "storage": "Master key: <data folder>/keys/master.key – keep it separate from database backups."
+    },
+    "ai-chat": {
+      "title": "AI assistant",
+      "description": "Claude or Ollama with access to the tools"
     }
   },
   "commands": {
@@ -612,6 +630,109 @@
       "wigle": "WiGLE data is non-commercial only, no redistribution.",
       "canary": "Use canary tokens on your own systems only.",
       "ownDevices": "Own devices or family sharing with consent only."
+    }
+  },
+  "presentation": {
+    "on": "Presentation mode on",
+    "off": "Presentation mode off",
+    "toggle": "Presentation mode (blurs IPs, emails, keys)"
+  },
+  "widgets": {
+    "clock": "Clock",
+    "server": "Server",
+    "online": "online",
+    "offline": "offline",
+    "quickLookup": "Quick lookup",
+    "quickLookupPh": "IP, domain, hash …",
+    "toggles": "Toggles",
+    "light": "Light",
+    "motion": "Effects",
+    "tiling": "Tiling",
+    "presentation": "Presentation",
+    "ai": "Ask the AI",
+    "aiPh": "Question for the AI …",
+    "aiLite": "AI is only available in the full edition.",
+    "keys": "Keys",
+    "keysConfigured": "configured",
+    "kev": "Newly exploited flaws",
+    "apps": "Apps"
+  },
+  "ai": {
+    "tabs": {
+      "chat": "Chat",
+      "history": "History",
+      "memory": "Notebook",
+      "settings": "Settings"
+    },
+    "modes": {
+      "ask": "Ask",
+      "auto-read": "Auto-read",
+      "plan": "Plan",
+      "bypass": "Allow all"
+    },
+    "modeDescriptions": {
+      "ask": "Every tool call is shown first and must be confirmed.",
+      "auto-read": "Plain lookups and opening windows run automatically; scans, active network tools and the notebook ask first.",
+      "plan": "The AI runs nothing and only proposes a plan.",
+      "bypass": "Everything runs without asking. Careful: hidden instructions in web pages or scan results could then trigger unwanted actions."
+    },
+    "modeHint": "Switch mode ({{combo}} in the input)",
+    "modeChanged": "AI mode: {{mode}}",
+    "kinds": {
+      "read": "Lookup",
+      "write": "Sends data to a service",
+      "active": "Active network check",
+      "client": "Action in the interface",
+      "memory": "Save to notebook"
+    },
+    "allow": "Allow",
+    "deny": "Deny",
+    "send": "Send",
+    "stop": "Stop",
+    "newChat": "New chat",
+    "placeholder": "Ask the AI … (Enter to send, Shift+Enter for a new line)",
+    "intro": "I can look things up for you, explain results and open apps. Tool results are treated as untrusted.",
+    "examples": {
+      "ex1": "Check the mail security (SPF/DMARC) of github.com and explain the results.",
+      "ex2": "Which services are open on 1.1.1.1 according to InternetDB?",
+      "ex3": "What is new in the CISA KEV catalog in the last 7 days?",
+      "ex4": "Open the phishing check layout."
+    },
+    "cost": "${{usd}} this month",
+    "monthCost": "Cost this month",
+    "month": "month",
+    "budgetWarning": "The monthly budget of ${{budget}} has been reached.",
+    "bypassWarning": "“Allow all” is on: the AI runs tools without asking.",
+    "noHistory": "No saved chats yet.",
+    "memoryHint": "Confirmed facts about your setup. The AI receives them in every conversation.",
+    "memoryPlaceholder": "e.g. “My router is a Fritz!Box 7590”",
+    "provider": "Provider",
+    "ollamaLocal": "Ollama (local)",
+    "model": "Model",
+    "perMTok": "per 1M tokens",
+    "ollamaNoModels": "Ollama is running but no model is downloaded yet. Pull one in a terminal, e.g. “ollama pull llama3.1:8b”, then select it here.",
+    "ollamaOffline": "Ollama is not reachable (http://127.0.0.1:11434). Is the Ollama app running?",
+    "effort": "Thoroughness",
+    "efforts": {
+      "low": "Fast",
+      "medium": "Normal",
+      "high": "Thorough"
+    },
+    "permissions": "Permissions",
+    "dataFilter": "Data filter",
+    "filters": {
+      "technical": "Technical only",
+      "pseudonymized": "Pseudonymized",
+      "all": "Everything"
+    },
+    "filterHint": "“Technical only” removes emails, phone numbers, IBANs. “Pseudonymized” also replaces IPs, domains and URLs with placeholders; the real values stay local.",
+    "budget": "Budget warning",
+    "budgetHint": "Warns once this month's Claude costs reach the amount (0 = off). Usage-based billing, separate from a Claude subscription.",
+    "errors": {
+      "missing_key": "No Anthropic API key – add it in the key vault under “Anthropic (Claude API)”.",
+      "no_ollama_model": "No Ollama model selected – pull one with “ollama pull …” and pick it in the AI settings.",
+      "max_tokens": "The answer was cut off (token limit).",
+      "provider_error": "The AI provider reported an error."
     }
   }
 }

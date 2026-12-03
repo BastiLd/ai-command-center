@@ -242,3 +242,49 @@
 [data-motion='off'] .acc-window-in {
   animation: none;
 }
+
+/* ── Control center ── */
+@keyframes acc-wiggle {
+  0%,
+  100% {
+    rotate: -0.6deg;
+  }
+  50% {
+    rotate: 0.6deg;
+  }
+}
+
+[data-motion='full'] .acc-wiggle,
+[data-motion='subtle'] .acc-wiggle {
+  animation: acc-wiggle 260ms ease-in-out infinite;
+}
+
+/* ── Shell switch (View Transition) ── */
+[data-vt='shell']::view-transition-old(shell) {
+  animation: 140ms var(--ease-out) both acc-fade-out;
+}
+
+[data-vt='shell']::view-transition-new(shell) {
+  animation: 240ms var(--ease-out) both acc-rise-in;
+}
+
+@keyframes acc-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes acc-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+
+/* ── Presentation mode: blur IPs, emails, keys, names (everything marked data-sensitive) ── */
+[data-presentation='on'] [data-sensitive],
+[data-presentation='on'] input[data-sensitive],
+[data-presentation='on'] .font-mono {
+  filter: blur(5px);
+  transition: filter var(--dur-1) linear;
+}

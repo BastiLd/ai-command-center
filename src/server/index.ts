@@ -3,7 +3,9 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { serve } from '@hono/node-server'
 import { getConnInfo } from '@hono/node-server/conninfo'
 import { dataPaths } from '../../scripts/lib/paths.mjs'
+import { ApprovalHub } from './ai/agent'
 import { createApp } from './app'
+import { aiRoutes } from './routes/ai'
 import { loadConfig } from './config'
 import { migrate, openDb } from './db'
 import { createLogger } from './logger'
@@ -26,6 +28,7 @@ const vault = new Vault(db, Vault.loadOrCreateMasterKey(paths.masterKeyFile))
 const runner = createToolRunner({ db, vault, logger, version: VERSION })
 setInterval(() => runner.pruneCache(), 3600_000).unref()
 
+const approvals = new ApprovalHub()
 const startedAt = Date.now()
 const shutdownToken = randomBytes(32).toString('hex')
 let shuttingDown = false
@@ -41,6 +44,12 @@ const app = createApp({
   onShutdown: () => shutdown('api'),
   vault,
   runner,
+  extraRoutes: (a) => {
+    a.route(
+      '/api/ai',
+      aiRoutes({ db, vault, runner, logger, approvals, ollamaUrl: config.ollamaUrl }),
+    )
+  },
 })
 
 const server = serve({ fetch: app.fetch, hostname: config.host, port: config.port }, (info) => {

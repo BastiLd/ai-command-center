@@ -65,6 +65,8 @@ export const useSettings = create<SettingsState>()((set, get) => ({
     persist(get())
   },
   setPresentation(on) {
+    // presentation mode also mutes notifications (decisions)
+    void import('./notify').then((m) => m.useNotify.getState().setMuted(on))
     if (on) document.documentElement.dataset.presentation = 'on'
     else delete document.documentElement.dataset.presentation
     set({ presentation: on })

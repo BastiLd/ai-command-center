@@ -74,6 +74,20 @@
         "shell": "Oberfläche",
         "ai": "KI"
       }
+    },
+    "modes": {
+      "label": "Oberfläche",
+      "desktop": "Desktop",
+      "control": "Kontrollzentrum",
+      "hybrid": "Hybrid",
+      "chat": "KI-Chat"
+    },
+    "control": {
+      "title": "Kontrollzentrum",
+      "edit": "Bearbeiten",
+      "done": "Fertig",
+      "add": "Widget",
+      "resize": "Größe ändern"
     }
   },
   "settings": {
@@ -494,6 +508,10 @@
       "paste": "Schlüssel einfügen",
       "saved": "Schlüssel für {{name}} gespeichert",
       "storage": "Hauptschlüssel: <Datenordner>/keys/master.key – beim Backup getrennt von der Datenbank aufbewahren."
+    },
+    "ai-chat": {
+      "title": "KI-Assistent",
+      "description": "Claude oder Ollama mit Zugriff auf die Tools"
     }
   },
   "commands": {
@@ -612,6 +630,109 @@
       "wigle": "WiGLE-Daten nur nicht-kommerziell, keine Weitergabe.",
       "canary": "Köder-Tokens nur auf eigenen Systemen einsetzen.",
       "ownDevices": "Nur eigene Geräte bzw. Familienfreigabe mit Einwilligung."
+    }
+  },
+  "presentation": {
+    "on": "Präsentationsmodus an",
+    "off": "Präsentationsmodus aus",
+    "toggle": "Präsentationsmodus (verpixelt IPs, E-Mails, Schlüssel)"
+  },
+  "widgets": {
+    "clock": "Uhr",
+    "server": "Server",
+    "online": "online",
+    "offline": "offline",
+    "quickLookup": "Schnell-Lookup",
+    "quickLookupPh": "IP, Domain, Hash …",
+    "toggles": "Schalter",
+    "light": "Hell",
+    "motion": "Effekte",
+    "tiling": "Kacheln",
+    "presentation": "Präsentation",
+    "ai": "KI fragen",
+    "aiPh": "Frage an die KI …",
+    "aiLite": "KI gibt es nur in der Vollversion.",
+    "keys": "Schlüssel",
+    "keysConfigured": "eingetragen",
+    "kev": "Neu ausgenutzte Lücken",
+    "apps": "Apps"
+  },
+  "ai": {
+    "tabs": {
+      "chat": "Chat",
+      "history": "Verlauf",
+      "memory": "Merkzettel",
+      "settings": "Einstellungen"
+    },
+    "modes": {
+      "ask": "Fragen",
+      "auto-read": "Auto-Lesen",
+      "plan": "Plan",
+      "bypass": "Alles erlauben"
+    },
+    "modeDescriptions": {
+      "ask": "Jeder Werkzeugaufruf wird vorher angezeigt und muss bestätigt werden.",
+      "auto-read": "Reine Abfragen und das Öffnen von Fenstern laufen automatisch; Scans, aktive Netz-Tools und der Merkzettel fragen nach.",
+      "plan": "Die KI führt nichts aus und schlägt nur einen Plan vor.",
+      "bypass": "Alles läuft ohne Rückfrage. Achtung: Versteckte Anweisungen in Webseiten oder Scan-Ergebnissen könnten die KI dann zu ungewollten Aktionen bringen."
+    },
+    "modeHint": "Modus wechseln ({{combo}} im Eingabefeld)",
+    "modeChanged": "KI-Modus: {{mode}}",
+    "kinds": {
+      "read": "Abfrage",
+      "write": "Sendet Daten an einen Dienst",
+      "active": "Aktive Netz-Prüfung",
+      "client": "Aktion in der Oberfläche",
+      "memory": "Merkzettel speichern"
+    },
+    "allow": "Erlauben",
+    "deny": "Ablehnen",
+    "send": "Senden",
+    "stop": "Stoppen",
+    "newChat": "Neuer Chat",
+    "placeholder": "Frag die KI … (Enter senden, Umschalt+Enter Zeile)",
+    "intro": "Ich kann für dich nachschlagen, Ergebnisse erklären und Apps öffnen. Tool-Ergebnisse gelten als nicht vertrauenswürdig.",
+    "examples": {
+      "ex1": "Prüfe die Mail-Sicherheit (SPF/DMARC) von github.com und erkläre die Ergebnisse.",
+      "ex2": "Welche Dienste sind auf 1.1.1.1 laut InternetDB offen?",
+      "ex3": "Was ist neu im CISA-KEV-Katalog der letzten 7 Tage?",
+      "ex4": "Öffne das Phishing-Check-Layout."
+    },
+    "cost": "{{usd}} $ diesen Monat",
+    "monthCost": "Kosten diesen Monat",
+    "month": "Monat",
+    "budgetWarning": "Das Monatsbudget von {{budget}} $ ist erreicht.",
+    "bypassWarning": "„Alles erlauben“ ist aktiv: Die KI führt Werkzeuge ohne Rückfrage aus.",
+    "noHistory": "Noch keine gespeicherten Chats.",
+    "memoryHint": "Bestätigte Fakten über dein Setup. Die KI bekommt sie bei jeder Unterhaltung mit.",
+    "memoryPlaceholder": "z.B. „Mein Router ist eine Fritz!Box 7590“",
+    "provider": "Anbieter",
+    "ollamaLocal": "Ollama (lokal)",
+    "model": "Modell",
+    "perMTok": "pro 1 Mio. Tokens",
+    "ollamaNoModels": "Ollama läuft, aber es ist noch kein Modell geladen. Lade eines im Terminal, z.B. „ollama pull llama3.1:8b“, und wähle es dann hier.",
+    "ollamaOffline": "Ollama ist nicht erreichbar (http://127.0.0.1:11434). Ist die Ollama-App gestartet?",
+    "effort": "Gründlichkeit",
+    "efforts": {
+      "low": "Schnell",
+      "medium": "Normal",
+      "high": "Gründlich"
+    },
+    "permissions": "Rechte",
+    "dataFilter": "Datenfilter",
+    "filters": {
+      "technical": "Nur technisch",
+      "pseudonymized": "Pseudonymisiert",
+      "all": "Alles"
+    },
+    "filterHint": "„Nur technisch“ entfernt E-Mails, Telefonnummern, IBANs. „Pseudonymisiert“ ersetzt zusätzlich IPs, Domains und URLs durch Platzhalter; die echten Werte bleiben lokal.",
+    "budget": "Budget-Warnung",
+    "budgetHint": "Warnung, sobald die Claude-Kosten im laufenden Monat den Betrag erreichen (0 = aus). Abrechnung nach Verbrauch, getrennt von einem Claude-Abo.",
+    "errors": {
+      "missing_key": "Kein Anthropic-API-Schlüssel – trag ihn im Schlüsselbund unter „Anthropic (Claude API)“ ein.",
+      "no_ollama_model": "Kein Ollama-Modell gewählt – lade eines mit „ollama pull …“ und wähle es in den KI-Einstellungen.",
+      "max_tokens": "Die Antwort wurde abgeschnitten (Token-Limit).",
+      "provider_error": "Der KI-Anbieter meldet einen Fehler."
     }
   }
 }

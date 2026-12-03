@@ -1,4 +1,5 @@
 import { about } from '@/client/apps/about'
+import { aiChat } from '@/client/apps/ai-chat'
 import { hash } from '@/client/apps/hash'
 import { layouts } from '@/client/apps/layouts'
 import { settings } from '@/client/apps/settings'
@@ -24,6 +25,7 @@ export type * from './types'
 
 export const APPS: readonly AppManifest[] = [
   lookup,
+  aiChat,
   ipIntel,
   dns,
   certs,

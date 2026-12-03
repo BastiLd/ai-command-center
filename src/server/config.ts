@@ -11,6 +11,7 @@ const EnvSchema = z.object({
   ACC_ALLOWED_HOSTS: z.string().default(''),
   ACC_STATIC_DIR: z.string().optional(),
   ACC_LOG_LEVEL: z.enum(LOG_LEVELS).default('info'),
+  ACC_OLLAMA_URL: z.string().url().default('http://127.0.0.1:11434'),
 })
 
 export interface Config {
@@ -21,6 +22,7 @@ export interface Config {
   allowedHosts: string[]
   staticDir: string
   logLevel: LogLevel
+  ollamaUrl: string
 }
 
 export const DEFAULT_ALLOWED_HOSTS = ['localhost', '127.0.0.1', '[::1]']
@@ -42,5 +44,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     allowedHosts: [...new Set([...DEFAULT_ALLOWED_HOSTS, ...extra])],
     staticDir: resolveStaticDir(env),
     logLevel: e.ACC_LOG_LEVEL,
+    ollamaUrl: e.ACC_OLLAMA_URL.endsWith('/') ? e.ACC_OLLAMA_URL.slice(0, -1) : e.ACC_OLLAMA_URL,
   }
 }

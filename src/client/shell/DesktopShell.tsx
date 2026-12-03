@@ -6,7 +6,13 @@ import { shellGap, useWindows, visibleRects } from '@/client/os/windows'
 import { Window } from './Window'
 
 /** Free / snapping / tiling window area. `insetLeft` is used by the hybrid shell. */
-export function DesktopShell({ className }: { className?: string }) {
+export function DesktopShell({
+  className,
+  hideEmpty = false,
+}: {
+  className?: string
+  hideEmpty?: boolean
+}) {
   const { t } = useTranslation()
   const areaRef = useRef<HTMLDivElement>(null)
   const windows = useWindows((s) => s.windows)
@@ -51,7 +57,7 @@ export function DesktopShell({ className }: { className?: string }) {
       data-workspace={active}
       data-tiling={tiling || undefined}
     >
-      {visible.length === 0 && (
+      {visible.length === 0 && !hideEmpty && (
         <div className="pointer-events-none absolute inset-0 grid place-items-center p-6 text-center">
           <div className="max-w-sm">
             <p className="text-[15px] font-medium text-fg-2">

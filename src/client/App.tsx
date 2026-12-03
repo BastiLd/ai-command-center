@@ -5,9 +5,9 @@ import { useWindows } from './os/windows'
 import { Backdrop } from './shell/Backdrop'
 import { CommandPalette } from './shell/CommandPalette'
 import { ConfirmDialog } from './shell/ConfirmDialog'
-import { DesktopShell } from './shell/DesktopShell'
-import { Dock } from './shell/Dock'
 import { Toaster } from './shell/Toaster'
+import { ShellRouter } from './shell/Shells'
+import { ShellSwitcher } from './shell/ShellSwitcher'
 import { TopBar } from './shell/TopBar'
 import { useGlobalShortcuts } from './shell/useGlobalShortcuts'
 
@@ -23,11 +23,8 @@ export function App() {
     <>
       <Backdrop />
       <div className="relative z-10 flex h-full flex-col">
-        <TopBar />
-        <div className="relative min-h-0 flex-1">
-          <DesktopShell className="absolute inset-0 bottom-[calc(var(--dock-height)+12px)]" />
-          <Dock />
-        </div>
+        <TopBar slots={{ left: <ShellSwitcher /> }} />
+        <ShellRouter />
       </div>
       <CommandPalette />
       <ConfirmDialog />

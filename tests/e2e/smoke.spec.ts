@@ -114,3 +114,28 @@ test('key vault stores keys without returning them', async ({ page, request }) =
   const list = await (await request.get('/api/keys')).text()
   expect(list).not.toContain('abcdefgh')
 })
+
+test('switches between the four shells', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await page.getByTestId('shell-control').click()
+  await expect(page.getByTestId('widget-grid')).toBeVisible()
+  await expect(page.locator('[data-widget="clock"]')).toBeVisible()
+  await page.getByTestId('shell-hybrid').click()
+  await expect(page.getByTestId('widget-grid')).toBeVisible()
+  await page.getByTestId('shell-chat').click()
+  await expect(page.getByTestId('ai-input')).toBeVisible()
+  await page.reload()
+  await expect(page.getByTestId('ai-input')).toBeVisible()
+  await page.getByTestId('shell-desktop').click()
+  await expect(page.getByTestId('ai-input')).toHaveCount(0)
+})
+
+test('AI chat explains a missing API key', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await page.getByTestId('shell-chat').click()
+  await page.getByTestId('ai-input').fill('Hallo')
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('ai-message').last()).toContainText('Anthropic-API-Schlüssel')
+})
