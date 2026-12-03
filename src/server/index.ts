@@ -6,6 +6,12 @@ import { dataPaths } from '../../scripts/lib/paths.mjs'
 import { ApprovalHub } from './ai/agent'
 import { createApp } from './app'
 import { aiRoutes } from './routes/ai'
+import { dataRoutes } from './routes/data'
+import { audit } from './data/audit'
+import { backupIfDue } from './data/backup'
+import { applyRetention } from './data/retention'
+import { kvGet, kvSet } from './kv'
+import { runAlertChecks } from './monitor/alerts'
 import { loadConfig } from './config'
 import { migrate, openDb } from './db'
 import { createLogger } from './logger'
@@ -25,8 +31,51 @@ const applied = migrate(db)
 if (applied.length) logger.info('migrations applied', { applied })
 
 const vault = new Vault(db, Vault.loadOrCreateMasterKey(paths.masterKeyFile))
-const runner = createToolRunner({ db, vault, logger, version: VERSION })
-setInterval(() => runner.pruneCache(), 3600_000).unref()
+const insertHistory = db.prepare(
+  'INSERT INTO history (provider, op, input, ok, cached, error, source) VALUES (?, ?, ?, ?, ?, ?, ?)',
+)
+const runner = createToolRunner({
+  db,
+  vault,
+  logger,
+  version: VERSION,
+  onCall: (i) => {
+    insertHistory.run(
+      i.provider,
+      i.op,
+      i.input,
+      i.ok ? 1 : 0,
+      i.cached ? 1 : 0,
+      i.error ?? null,
+      i.source,
+    )
+    if (i.source === 'ai' && !i.cached)
+      audit(db, 'ai', 'tool.lookup', { provider: i.provider, op: i.op, ok: i.ok })
+  },
+})
+const dataDeps = {
+  db,
+  vault,
+  runner,
+  logger,
+  backupsDir: paths.backupsDir,
+  masterKeyFile: paths.masterKeyFile,
+}
+
+// background jobs (decisions: they only run while the server runs)
+const hourly = () => {
+  runner.pruneCache()
+  backupIfDue(dataDeps)
+  const last = kvGet(db, 'data.lastPrune', { at: '' }).at
+  if (!last || Date.now() - Date.parse(last) > 24 * 3600_000) {
+    applyRetention(db)
+    kvSet(db, 'data.lastPrune', { at: new Date().toISOString() })
+  }
+}
+setTimeout(hourly, 60_000).unref()
+setInterval(hourly, 3600_000).unref()
+setInterval(() => void runAlertChecks(dataDeps).catch(() => {}), 15 * 60_000).unref()
+setTimeout(() => void runAlertChecks(dataDeps).catch(() => {}), 90_000).unref()
 
 const approvals = new ApprovalHub()
 const startedAt = Date.now()
@@ -45,6 +94,7 @@ const app = createApp({
   vault,
   runner,
   extraRoutes: (a) => {
+    a.route('/api', dataRoutes(dataDeps))
     a.route(
       '/api/ai',
       aiRoutes({ db, vault, runner, logger, approvals, ollamaUrl: config.ollamaUrl }),

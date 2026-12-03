@@ -512,6 +512,283 @@
     "ai-chat": {
       "title": "KI-Assistent",
       "description": "Claude oder Ollama mit Zugriff auf die Tools"
+    },
+    "history": {
+      "title": "Verlauf",
+      "description": "Alle Abfragen durchsuchen",
+      "search": "Suchen (Eingabe, Dienst …)",
+      "when": "Wann",
+      "tool": "Dienst",
+      "input": "Eingabe",
+      "empty": "Noch keine Abfragen.",
+      "clear": "Verlauf löschen",
+      "clearBody": "Alle gespeicherten Abfragen werden endgültig gelöscht."
+    },
+    "audit": {
+      "title": "Protokoll",
+      "description": "Fälschungssicheres Protokoll (Hash-Kette)",
+      "verify": "Prüfen",
+      "intact_one": "Kette intakt ({{count}} Eintrag)",
+      "intact_other": "Kette intakt ({{count}} Einträge)",
+      "broken": "Kette gebrochen bei Eintrag #{{id}} – das Protokoll wurde verändert!",
+      "actors": {
+        "user": "Du",
+        "ai": "KI",
+        "system": "System"
+      },
+      "empty": "Noch keine Einträge.",
+      "note": "Jeder Eintrag enthält den SHA-256-Hash des vorherigen. Wird ein Eintrag nachträglich geändert oder gelöscht, schlägt die Prüfung fehl. Protokolliert werden Schlüssel-Änderungen, KI-Aktionen, Netz-Tools, Einstellungen und Backups – keine Passwörter oder Schlüsselwerte."
+    },
+    "cases": {
+      "title": "Fallakten",
+      "description": "Indikatoren, Notizen und Ergebnisse sammeln, Bericht exportieren",
+      "newPlaceholder": "Neue Fallakte …",
+      "new": "Anlegen",
+      "untitled": "Unbenannter Fall",
+      "autoTitle": "Fall vom {{date}}",
+      "empty": "Noch keine Fallakten.",
+      "hint": "Lege links eine Fallakte an. Ergebnisse aus jeder Tool-Karte kannst du mit dem Ordner-Symbol in die aktive Akte übernehmen.",
+      "active": "Aktive Akte",
+      "makeActive": "Als aktiv setzen",
+      "close": "Abschließen",
+      "reopen": "Wieder öffnen",
+      "print": "Drucken",
+      "printNow": "Drucken / als PDF speichern",
+      "title_": "Titel",
+      "description_": "Beschreibung",
+      "addIndicator": "Indikator hinzufügen (IP, Domain, Hash …)",
+      "addNote": "Notiz …",
+      "deleteTitle": "Fallakte löschen?",
+      "deleteBody": "Die Akte und alle Einträge werden endgültig gelöscht.",
+      "added": "In die Fallakte übernommen",
+      "addResult": "In aktive Fallakte übernehmen",
+      "indicators": "Indikatoren",
+      "notes": "Notizen",
+      "results": "Ergebnisse",
+      "status": "Status",
+      "created": "Angelegt",
+      "updated": "Aktualisiert",
+      "states": {
+        "open": "offen",
+        "closed": "abgeschlossen"
+      },
+      "kinds": {
+        "note": "Notiz",
+        "indicator": "Indikator",
+        "result": "Ergebnis"
+      }
+    },
+    "files": {
+      "title": "Dateien",
+      "description": "Virtuelles Dateisystem im Browser",
+      "root": "Dateien",
+      "newFolder": "Neuer Ordner",
+      "newNote": "Notiz",
+      "empty": "Leer – Dateien hierher ziehen oder hochladen.",
+      "download": "Herunterladen",
+      "rename": "Neuer Name:",
+      "deleteTitle": "„{{name}}“ löschen?",
+      "note": "Dateien liegen nur in diesem Browser (IndexedDB) und sind nicht Teil der Server-Backups."
+    },
+    "backups": {
+      "title": "Backups & Fristen",
+      "description": "Sicherungen, Export und Löschfristen",
+      "status": "Status",
+      "auto": "Automatisch",
+      "daily": "täglich",
+      "off": "aus",
+      "last": "Letztes Backup",
+      "folder": "Ordner",
+      "encryption": "Verschlüsselung",
+      "encOn": "aktiv (Passphrase gesetzt)",
+      "encOff": "aus – nur lokale Snapshots",
+      "runNow": "Jetzt sichern",
+      "export": "Verschlüsselt exportieren",
+      "enable": "Automatik an",
+      "disable": "Automatik aus",
+      "done": "Backup erstellt ({{copies}} Kopien)",
+      "failed": "Backup fehlgeschlagen",
+      "passphrase": "Backup-Passphrase",
+      "passPlaceholder": "mind. 8 Zeichen",
+      "passSaved": "Passphrase gespeichert",
+      "passHint": "Verschlüsselt die Kopien und den Export (AES-256-GCM). Ohne Passphrase lässt sich ein Export nicht wiederherstellen – gut aufbewahren, z.B. in Bitwarden.",
+      "copies": "Kopien in weitere Ordner",
+      "copiesHint": "Z.B. ein OneDrive- oder NAS-Ordner. Dort landen nur verschlüsselte Dateien (.accbak), nie die Datenbank selbst.",
+      "retention": "Löschfristen",
+      "days": "Tage",
+      "ret": {
+        "historyDays": "Verlauf",
+        "chatDays": "KI-Chats",
+        "auditDays": "Protokoll",
+        "alertDays": "Alarme"
+      },
+      "retHint": "0 = nie löschen. Fallakten bleiben, bis du sie löschst. Gelöscht wird einmal täglich.",
+      "files": "Vorhandene Sicherungen",
+      "enc": "verschlüsselt",
+      "restoreHint": "Wiederherstellen: Server stoppen, dann im Projektordner „node scripts/launcher.mjs restore <datei.accbak>“ ausführen."
+    },
+    "devices": {
+      "title": "Geräte",
+      "description": "Eigene Geräte (Tailscale), eigene Domains & IPs",
+      "tailscale": "Tailscale-Geräte",
+      "demo": "Beispieldaten – trag im Schlüsselbund einen Tailscale-API-Schlüssel ein, um deine echten Geräte zu sehen.",
+      "online": "online",
+      "lastSeen": "zuletzt {{when}}",
+      "update": "Update verfügbar",
+      "keyExpiry": "Schlüssel läuft bald ab",
+      "tailscaleHint": "Nur lesend. Der Tailnet-Name lässt sich in der Homelab-App ändern (Standard „-“ = dein Tailnet).",
+      "own": "Meine Domains, IPs & Adressen",
+      "ownPlaceholder": "deine-domain.at, 203.0.113.7, 192.168.0.0/16 …",
+      "label": "Bezeichnung (optional)",
+      "ownEmpty": "Noch nichts eingetragen.",
+      "warn": "Hinweis bei aktiven Prüfungen fremder Ziele",
+      "ownHint": "Wird nur lokal in diesem Browser gespeichert. Private Netze (192.168.x, 10.x, Tailscale 100.64/10) gelten immer als eigene.",
+      "kinds": {
+        "domain": "Domain",
+        "ip": "IP",
+        "host": "Host",
+        "email": "E-Mail",
+        "cidr": "Netz"
+      },
+      "find": "Gerät finden",
+      "findHint": "Ortung nur für eigene Geräte bzw. Familienfreigabe mit Einwilligung. Die App selbst speichert keine Standorte."
+    },
+    "homelab": {
+      "title": "Homelab",
+      "description": "Docker/Portainer, Proxmox, Home Assistant, Fritz!Box",
+      "overview": "Übersicht",
+      "demo": "Beispieldaten – füge unten deine Dienste hinzu.",
+      "integrations": "Anbindungen",
+      "type": "Typ",
+      "name": "Name",
+      "keyName": "Schlüssel-Name im Schlüsselbund",
+      "extraLabel": "Zusatz",
+      "extra": {
+        "portainer": "Endpoint-ID (Standard 1)",
+        "proxmox": "–",
+        "homeassistant": "Entitäten, kommagetrennt (optional)",
+        "fritzbox": "–"
+      },
+      "addToken": "Token im Schlüsselbund eintragen",
+      "showDemo": "Beispieldaten zeigen, solange nichts eingerichtet ist",
+      "types": {
+        "portainer": "Docker / Portainer",
+        "proxmox": "Proxmox",
+        "homeassistant": "Home Assistant",
+        "fritzbox": "Fritz!Box"
+      },
+      "hint": "Nur lesender Zugriff. Tokens: Portainer „Access Token“, Proxmox „USER@REALM!TOKENID=SECRET“, Home Assistant „Long-Lived Access Token“. Die Fritz!Box (TR-064) zeigt vorerst Beispieldaten."
+    },
+    "status": {
+      "title": "Status",
+      "description": "Internet, Server, Zertifikate, Statusseiten",
+      "internet": "Internet",
+      "online": "online",
+      "offline": "offline",
+      "latency": "Latenz {{ms}} ms",
+      "speedtest": "Speedtest öffnen",
+      "speedHint": "Eigener Speedtest: LibreSpeed-Container (docker compose --profile speedtest up -d), Standard-Adresse http://localhost:8421.",
+      "server": "Server",
+      "certs": "Zertifikate meiner Domains",
+      "certsHint": "Trag deine Domains in der Geräte-App ein, dann erscheint hier die Restlaufzeit ihrer TLS-Zertifikate.",
+      "daysLeft": "{{days}} Tage",
+      "untrusted": "nicht vertrauenswürdig",
+      "pages": "Öffentliche Statusseiten",
+      "pagesHint": "Stand {{time}}.",
+      "indicators": {
+        "none": "alles OK",
+        "minor": "Störung",
+        "major": "größere Störung",
+        "critical": "Ausfall",
+        "maintenance": "Wartung",
+        "unknown": "unbekannt"
+      }
+    },
+    "alerts": {
+      "title": "Alarme",
+      "description": "Regeln, Kanäle und Benachrichtigungen",
+      "tabs": {
+        "inbox": "Eingang",
+        "rules": "Regeln",
+        "channels": "Kanäle"
+      },
+      "runNow": "Jetzt prüfen",
+      "checked_one": "{{count}} neuer Alarm",
+      "checked_other": "{{count}} neue Alarme",
+      "readAll": "Alle gelesen",
+      "empty": "Keine Alarme.",
+      "levels": {
+        "info": "Info",
+        "warning": "Warnung",
+        "critical": "Kritisch"
+      },
+      "types": {
+        "status-page": "Statusseite meldet Störung",
+        "device-offline": "Gerät geht offline (Tailscale)",
+        "kev-keyword": "Neue ausgenutzte Lücke für mein Produkt (KEV)",
+        "cert-expiry": "Zertifikat läuft bald ab",
+        "http-down": "Website nicht erreichbar"
+      },
+      "params": {
+        "status-page": "Statusseiten: github, cloudflare, anthropic, discord, dropbox, tailscale",
+        "device-offline": "Gerätenamen (leer = alle)",
+        "kev-keyword": "Stichwörter: fritz, synology, …",
+        "cert-expiry": "Domains: deine-domain.at, …",
+        "http-down": "URLs: https://deine-domain.at, …"
+      },
+      "daysBefore": "Tage vorher:",
+      "alsoVia": "Zusätzlich über:",
+      "saved": "Regeln gespeichert",
+      "channels": {
+        "push": "Web-Push",
+        "ntfy": "ntfy",
+        "telegram": "Telegram",
+        "discord": "Discord",
+        "email": "E-Mail"
+      },
+      "rulesHint": "Geprüft wird alle 15 Minuten, solange der Server läuft. Ein Alarm kommt nur beim Wechsel (z.B. Ausfall beginnt), nicht bei jeder Prüfung.",
+      "test": "Test",
+      "testSent": "Test gesendet",
+      "testFailed": "Test fehlgeschlagen",
+      "enabled": "aktiv",
+      "active": "aktiv",
+      "pushEnable": "Auf diesem Gerät aktivieren",
+      "pushOn": "Push aktiviert",
+      "pushFailed": "Push nicht möglich",
+      "pushHint": "Am iPhone nur aus der installierten App (Teilen → Zum Home-Bildschirm) und nach einem Tipp hier.",
+      "needsSecret": "Schlüssel „{{name}}“ im Schlüsselbund fehlt",
+      "smtp": {
+        "host": "SMTP-Server",
+        "user": "Benutzer",
+        "from": "Absender",
+        "to": "Empfänger"
+      },
+      "channelsHint": "Geheimnisse (Bot-Token, Webhook-URL, SMTP-Passwort, ntfy-Token) gehören in den Schlüsselbund: telegram, discord, smtp, ntfy."
+    },
+    "theme-editor": {
+      "title": "Theme-Editor",
+      "description": "Eigene Farben, Rundungen und Schrift",
+      "base": "Basis-Theme",
+      "active": "eigenes Theme aktiv",
+      "inactive": "nicht aktiv",
+      "colors": "Farben",
+      "accentHue": "Akzent-Farbton",
+      "accentChroma": "Akzent-Sättigung",
+      "grayHue": "Grau-Tönung",
+      "grayChroma": "Grau-Sättigung",
+      "shape": "Form & Struktur",
+      "radius": "Rundung",
+      "grain": "Körnung",
+      "font": "Schrift",
+      "fonts": {
+        "inter": "Inter",
+        "system": "System",
+        "mono": "Monospace"
+      },
+      "preview": "Vorschau",
+      "apply": "Übernehmen",
+      "off": "Eigenes Theme aus",
+      "hint": "Das eigene Theme liegt über dem Basis-Theme und wird schon vor dem ersten Bildaufbau geladen."
     }
   },
   "commands": {
@@ -655,7 +932,11 @@
     "keys": "Schlüssel",
     "keysConfigured": "eingetragen",
     "kev": "Neu ausgenutzte Lücken",
-    "apps": "Apps"
+    "apps": "Apps",
+    "statusPages": "Statusseiten",
+    "devices": "Geräte",
+    "alerts": "Alarme",
+    "internet": "Internet"
   },
   "ai": {
     "tabs": {

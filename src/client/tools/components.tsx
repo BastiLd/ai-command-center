@@ -1,9 +1,11 @@
-import { ExternalLink, KeyRound, Loader2, RefreshCw, Search } from 'lucide-react'
+import { ExternalLink, FolderPlus, KeyRound, Loader2, RefreshCw, Search } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getProvider } from '@/shared/providers'
 import { detect, type InputKind } from '@/shared/detect'
 import { cn } from '@/client/lib/cn'
+import { EDITION } from '@/client/lib/edition'
+import { addToActiveCase } from '@/client/os/cases'
 import { useWindows } from '@/client/os/windows'
 import { Badge, Button, ErrorBox, Input } from '@/client/ui'
 import { toolAvailable, useTool, type ToolState } from './run'
@@ -110,6 +112,23 @@ export function ToolCard<T>({
         )}
         {state.status === 'done' && state.result.cached && <Badge>{t('tools.cached')}</Badge>}
         <div className="ml-auto flex items-center gap-1">
+          {EDITION === 'full' && state.status === 'done' && (
+            <button
+              type="button"
+              onClick={() =>
+                void addToActiveCase({
+                  kind: 'result',
+                  title: `${title} · ${state.result.input}`,
+                  content: state.result.data,
+                })
+              }
+              title={t('apps.cases.addResult')}
+              aria-label={t('apps.cases.addResult')}
+              className="rounded-[5px] p-1 text-fg-3 hover:bg-surface-3 hover:text-fg"
+            >
+              <FolderPlus className="size-3.5" />
+            </button>
+          )}
           {state.status === 'loading' && (
             <Loader2 className="size-3.5 animate-spin text-fg-3" aria-label={t('common.loading')} />
           )}

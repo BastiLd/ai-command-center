@@ -36,6 +36,7 @@ export interface ToolCallInfo {
   cached: boolean
   error?: string
   durationMs: number
+  source: string
 }
 
 export interface ToolRunnerOptions {
@@ -180,7 +181,9 @@ export function createToolRunner(opts: ToolRunnerOptions) {
     op: string,
     rawInput: string,
     params: Record<string, unknown> = {},
+    callMeta: { source?: string } = {},
   ): Promise<ToolResult> {
+    const source = callMeta.source ?? 'ui'
     const meta = getProvider(provider)
     const adapter = ADAPTERS[provider]?.[op]
     if (!meta || !adapter || !meta.ops[op])
@@ -202,7 +205,7 @@ export function createToolRunner(opts: ToolRunnerOptions) {
       const hit = getCache.get(cacheKey, Date.now()) as
         { value: string; fetched_at: number } | undefined
       if (hit) {
-        opts.onCall?.({ provider, op, input, ok: true, cached: true, durationMs: 0 })
+        opts.onCall?.({ provider, op, input, ok: true, cached: true, durationMs: 0, source })
         return {
           provider,
           op,
@@ -226,7 +229,15 @@ export function createToolRunner(opts: ToolRunnerOptions) {
           now,
           now + (TTL[provider] ?? 900) * 1000,
         )
-      opts.onCall?.({ provider, op, input, ok: true, cached: false, durationMs: now - started })
+      opts.onCall?.({
+        provider,
+        op,
+        input,
+        ok: true,
+        cached: false,
+        durationMs: now - started,
+        source,
+      })
       return { provider, op, input, data, cached: false, fetchedAt: new Date(now).toISOString() }
     } catch (err) {
       const e =
@@ -236,6 +247,7 @@ export function createToolRunner(opts: ToolRunnerOptions) {
       // never log the input (may be personal data) – provider/op/code only
       logger.warn('tool call failed', { provider, op, code: e.code })
       opts.onCall?.({
+        source,
         provider,
         op,
         input,

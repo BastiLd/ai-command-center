@@ -11,9 +11,11 @@ import { registerCoreCommands } from './os/core-commands'
 import { registerInputCommands } from './tools/input-commands'
 import { syncDocumentWithSettings, watchSettingsFromOtherWindows } from './os/settings'
 import { PopoutShell } from './shell/PopoutShell'
+import { applyCustom, loadCustom } from './theme/custom'
 
 document.documentElement.dataset.edition = EDITION
 syncDocumentWithSettings()
+applyCustom(loadCustom())
 watchSettingsFromOtherWindows()
 registerCoreCommands()
 registerInputCommands()

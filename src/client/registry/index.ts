@@ -19,6 +19,16 @@ import { netTools } from '@/client/apps/net-tools'
 import { flights } from '@/client/apps/flights'
 import { geo } from '@/client/apps/geo'
 import { keys } from '@/client/apps/keys'
+import { history } from '@/client/apps/history'
+import { cases } from '@/client/apps/cases'
+import { files } from '@/client/apps/files'
+import { audit } from '@/client/apps/audit'
+import { backups } from '@/client/apps/backups'
+import { devices } from '@/client/apps/devices'
+import { homelab } from '@/client/apps/homelab'
+import { status } from '@/client/apps/status'
+import { alerts } from '@/client/apps/alerts'
+import { themeEditor } from '@/client/apps/theme-editor'
 import type { AppManifest, Edition } from './types'
 
 export type * from './types'
@@ -42,6 +52,16 @@ export const APPS: readonly AppManifest[] = [
   flights,
   geo,
   keys,
+  status,
+  devices,
+  homelab,
+  alerts,
+  cases,
+  history,
+  files,
+  audit,
+  backups,
+  themeEditor,
   layouts,
   settings,
   about,

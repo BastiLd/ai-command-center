@@ -50,6 +50,18 @@
   root.setAttribute('data-motion', motion)
   root.setAttribute('lang', locale)
   root.style.colorScheme = THEMES[theme][1]
+  // theme editor: precomputed variables layered over the base theme
+  try {
+    var custom = JSON.parse(window.localStorage.getItem('acc.customTheme.v1') || 'null')
+    if (custom && custom.enabled && custom.vars && typeof custom.vars === 'object') {
+      for (var k in custom.vars) {
+        if (/^--[a-z0-9-]+$/.test(k) && typeof custom.vars[k] === 'string')
+          root.style.setProperty(k, custom.vars[k])
+      }
+    }
+  } catch {
+    // ignore broken custom theme
+  }
   var meta = document.querySelector('meta[name="theme-color"]')
   if (meta) meta.setAttribute('content', THEMES[theme][0])
 })()

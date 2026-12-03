@@ -8,6 +8,7 @@ import { csrf, hostCheck, securityHeaders } from './middleware/security'
 import { healthRoutes } from './routes/health'
 import { systemRoutes } from './routes/system'
 import { serveClient } from './static'
+import { audit } from './data/audit'
 import { keyRoutes, netRoutes, toolRoutes } from './routes/tools'
 import type { ToolRunner } from './tools/runner'
 import type { Vault } from './vault/vault'
@@ -38,8 +39,10 @@ export function createApp(deps: AppDeps) {
   app.route('/api/health', healthRoutes(deps.version))
   app.route('/api/system', systemRoutes(deps))
   app.route('/api/tools', toolRoutes(deps.runner))
-  app.route('/api/keys', keyRoutes(deps.vault))
-  app.route('/api/net', netRoutes())
+  const onAudit = (action: string, detail: Record<string, unknown>) =>
+    audit(deps.db, 'user', action, detail)
+  app.route('/api/keys', keyRoutes(deps.vault, onAudit))
+  app.route('/api/net', netRoutes(onAudit))
   deps.extraRoutes?.(app)
   app.all('/api/*', (c) => apiError(c, 404, 'not_found', 'Unknown API endpoint'))
 

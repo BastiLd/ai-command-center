@@ -512,6 +512,283 @@
     "ai-chat": {
       "title": "AI assistant",
       "description": "Claude or Ollama with access to the tools"
+    },
+    "history": {
+      "title": "History",
+      "description": "Search all lookups",
+      "search": "Search (input, service …)",
+      "when": "When",
+      "tool": "Service",
+      "input": "Input",
+      "empty": "No lookups yet.",
+      "clear": "Clear history",
+      "clearBody": "All stored lookups will be deleted permanently."
+    },
+    "audit": {
+      "title": "Audit log",
+      "description": "Tamper-evident log (hash chain)",
+      "verify": "Verify",
+      "intact_one": "Chain intact ({{count}} entry)",
+      "intact_other": "Chain intact ({{count}} entries)",
+      "broken": "Chain broken at entry #{{id}} – the log was altered!",
+      "actors": {
+        "user": "You",
+        "ai": "AI",
+        "system": "System"
+      },
+      "empty": "No entries yet.",
+      "note": "Every entry contains the SHA-256 hash of the previous one. If an entry is changed or deleted later, verification fails. Logged: key changes, AI actions, network tools, settings and backups – never passwords or key values."
+    },
+    "cases": {
+      "title": "Case files",
+      "description": "Collect indicators, notes and results, export a report",
+      "newPlaceholder": "New case …",
+      "new": "Create",
+      "untitled": "Untitled case",
+      "autoTitle": "Case of {{date}}",
+      "empty": "No case files yet.",
+      "hint": "Create a case on the left. Use the folder icon on any tool card to add its result to the active case.",
+      "active": "Active case",
+      "makeActive": "Make active",
+      "close": "Close case",
+      "reopen": "Reopen",
+      "print": "Print",
+      "printNow": "Print / save as PDF",
+      "title_": "Title",
+      "description_": "Description",
+      "addIndicator": "Add indicator (IP, domain, hash …)",
+      "addNote": "Note …",
+      "deleteTitle": "Delete case?",
+      "deleteBody": "The case and all its entries will be deleted permanently.",
+      "added": "Added to the case",
+      "addResult": "Add to active case",
+      "indicators": "Indicators",
+      "notes": "Notes",
+      "results": "Results",
+      "status": "Status",
+      "created": "Created",
+      "updated": "Updated",
+      "states": {
+        "open": "open",
+        "closed": "closed"
+      },
+      "kinds": {
+        "note": "Note",
+        "indicator": "Indicator",
+        "result": "Result"
+      }
+    },
+    "files": {
+      "title": "Files",
+      "description": "Virtual file system in the browser",
+      "root": "Files",
+      "newFolder": "New folder",
+      "newNote": "Note",
+      "empty": "Empty – drop or upload files here.",
+      "download": "Download",
+      "rename": "New name:",
+      "deleteTitle": "Delete “{{name}}”?",
+      "note": "Files live only in this browser (IndexedDB) and are not part of the server backups."
+    },
+    "backups": {
+      "title": "Backups & retention",
+      "description": "Backups, export and deletion periods",
+      "status": "Status",
+      "auto": "Automatic",
+      "daily": "daily",
+      "off": "off",
+      "last": "Last backup",
+      "folder": "Folder",
+      "encryption": "Encryption",
+      "encOn": "on (passphrase set)",
+      "encOff": "off – local snapshots only",
+      "runNow": "Back up now",
+      "export": "Export encrypted",
+      "enable": "Turn automatic on",
+      "disable": "Turn automatic off",
+      "done": "Backup created ({{copies}} copies)",
+      "failed": "Backup failed",
+      "passphrase": "Backup passphrase",
+      "passPlaceholder": "at least 8 characters",
+      "passSaved": "Passphrase saved",
+      "passHint": "Encrypts the copies and the export (AES-256-GCM). Without the passphrase an export cannot be restored – keep it safe, e.g. in Bitwarden.",
+      "copies": "Copies to other folders",
+      "copiesHint": "E.g. a OneDrive or NAS folder. Only encrypted files (.accbak) go there, never the database itself.",
+      "retention": "Deletion periods",
+      "days": "days",
+      "ret": {
+        "historyDays": "History",
+        "chatDays": "AI chats",
+        "auditDays": "Audit log",
+        "alertDays": "Alerts"
+      },
+      "retHint": "0 = never delete. Case files stay until you delete them. Pruning runs once a day.",
+      "files": "Existing backups",
+      "enc": "encrypted",
+      "restoreHint": "To restore: stop the server, then run “node scripts/launcher.mjs restore <file.accbak>” in the project folder."
+    },
+    "devices": {
+      "title": "Devices",
+      "description": "Own devices (Tailscale), own domains & IPs",
+      "tailscale": "Tailscale devices",
+      "demo": "Sample data – add a Tailscale API key in the key vault to see your real devices.",
+      "online": "online",
+      "lastSeen": "last seen {{when}}",
+      "update": "Update available",
+      "keyExpiry": "Key expires soon",
+      "tailscaleHint": "Read-only. The tailnet name can be changed in the homelab app (default “-” = your tailnet).",
+      "own": "My domains, IPs & addresses",
+      "ownPlaceholder": "your-domain.com, 203.0.113.7, 192.168.0.0/16 …",
+      "label": "Label (optional)",
+      "ownEmpty": "Nothing added yet.",
+      "warn": "Warn before active checks of other targets",
+      "ownHint": "Stored only locally in this browser. Private networks (192.168.x, 10.x, Tailscale 100.64/10) always count as yours.",
+      "kinds": {
+        "domain": "Domain",
+        "ip": "IP",
+        "host": "Host",
+        "email": "Email",
+        "cidr": "Network"
+      },
+      "find": "Find a device",
+      "findHint": "Location only for your own devices or family sharing with consent. The app itself stores no locations."
+    },
+    "homelab": {
+      "title": "Homelab",
+      "description": "Docker/Portainer, Proxmox, Home Assistant, Fritz!Box",
+      "overview": "Overview",
+      "demo": "Sample data – add your services below.",
+      "integrations": "Integrations",
+      "type": "Type",
+      "name": "Name",
+      "keyName": "Key name in the key vault",
+      "extraLabel": "Extra",
+      "extra": {
+        "portainer": "Endpoint id (default 1)",
+        "proxmox": "–",
+        "homeassistant": "Entities, comma-separated (optional)",
+        "fritzbox": "–"
+      },
+      "addToken": "Add token to the key vault",
+      "showDemo": "Show sample data until something is set up",
+      "types": {
+        "portainer": "Docker / Portainer",
+        "proxmox": "Proxmox",
+        "homeassistant": "Home Assistant",
+        "fritzbox": "Fritz!Box"
+      },
+      "hint": "Read-only access. Tokens: Portainer “Access token”, Proxmox “USER@REALM!TOKENID=SECRET”, Home Assistant “Long-lived access token”. The Fritz!Box (TR-064) shows sample data for now."
+    },
+    "status": {
+      "title": "Status",
+      "description": "Internet, server, certificates, status pages",
+      "internet": "Internet",
+      "online": "online",
+      "offline": "offline",
+      "latency": "Latency {{ms}} ms",
+      "speedtest": "Open speed test",
+      "speedHint": "Own speed test: LibreSpeed container (docker compose --profile speedtest up -d), default address http://localhost:8421.",
+      "server": "Server",
+      "certs": "Certificates of my domains",
+      "certsHint": "Add your domains in the devices app to see how long their TLS certificates remain valid.",
+      "daysLeft": "{{days}} days",
+      "untrusted": "untrusted",
+      "pages": "Public status pages",
+      "pagesHint": "As of {{time}}.",
+      "indicators": {
+        "none": "all good",
+        "minor": "minor issue",
+        "major": "major issue",
+        "critical": "outage",
+        "maintenance": "maintenance",
+        "unknown": "unknown"
+      }
+    },
+    "alerts": {
+      "title": "Alerts",
+      "description": "Rules, channels and notifications",
+      "tabs": {
+        "inbox": "Inbox",
+        "rules": "Rules",
+        "channels": "Channels"
+      },
+      "runNow": "Check now",
+      "checked_one": "{{count}} new alert",
+      "checked_other": "{{count}} new alerts",
+      "readAll": "Mark all read",
+      "empty": "No alerts.",
+      "levels": {
+        "info": "Info",
+        "warning": "Warning",
+        "critical": "Critical"
+      },
+      "types": {
+        "status-page": "Status page reports an issue",
+        "device-offline": "Device goes offline (Tailscale)",
+        "kev-keyword": "New exploited flaw for my product (KEV)",
+        "cert-expiry": "Certificate expires soon",
+        "http-down": "Website unreachable"
+      },
+      "params": {
+        "status-page": "Status pages: github, cloudflare, anthropic, discord, dropbox, tailscale",
+        "device-offline": "Device names (empty = all)",
+        "kev-keyword": "Keywords: fritz, synology, …",
+        "cert-expiry": "Domains: your-domain.com, …",
+        "http-down": "URLs: https://your-domain.com, …"
+      },
+      "daysBefore": "Days before:",
+      "alsoVia": "Also via:",
+      "saved": "Rules saved",
+      "channels": {
+        "push": "Web push",
+        "ntfy": "ntfy",
+        "telegram": "Telegram",
+        "discord": "Discord",
+        "email": "Email"
+      },
+      "rulesHint": "Checked every 15 minutes while the server runs. An alert fires only on a change (e.g. an outage starts), not on every check.",
+      "test": "Test",
+      "testSent": "Test sent",
+      "testFailed": "Test failed",
+      "enabled": "enabled",
+      "active": "active",
+      "pushEnable": "Enable on this device",
+      "pushOn": "Push enabled",
+      "pushFailed": "Push not possible",
+      "pushHint": "On iPhone only from the installed app (Share → Add to Home Screen) and after a tap here.",
+      "needsSecret": "Key “{{name}}” missing in the key vault",
+      "smtp": {
+        "host": "SMTP server",
+        "user": "User",
+        "from": "From",
+        "to": "To"
+      },
+      "channelsHint": "Secrets (bot token, webhook URL, SMTP password, ntfy token) belong in the key vault: telegram, discord, smtp, ntfy."
+    },
+    "theme-editor": {
+      "title": "Theme editor",
+      "description": "Your own colours, corners and font",
+      "base": "Base theme",
+      "active": "custom theme active",
+      "inactive": "not active",
+      "colors": "Colours",
+      "accentHue": "Accent hue",
+      "accentChroma": "Accent saturation",
+      "grayHue": "Gray tint",
+      "grayChroma": "Gray saturation",
+      "shape": "Shape & texture",
+      "radius": "Corner radius",
+      "grain": "Grain",
+      "font": "Font",
+      "fonts": {
+        "inter": "Inter",
+        "system": "System",
+        "mono": "Monospace"
+      },
+      "preview": "Preview",
+      "apply": "Apply",
+      "off": "Custom theme off",
+      "hint": "The custom theme sits on top of the base theme and is loaded before the first paint."
     }
   },
   "commands": {
@@ -655,7 +932,11 @@
     "keys": "Keys",
     "keysConfigured": "configured",
     "kev": "Newly exploited flaws",
-    "apps": "Apps"
+    "apps": "Apps",
+    "statusPages": "Status pages",
+    "devices": "Devices",
+    "alerts": "Alerts",
+    "internet": "Internet"
   },
   "ai": {
     "tabs": {

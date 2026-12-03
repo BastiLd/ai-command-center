@@ -6,6 +6,7 @@ import { ControlCenter } from './ControlCenter'
 import { DesktopShell } from './DesktopShell'
 import { Dock } from './Dock'
 import './widgets/core'
+import './widgets/data'
 
 const DOCK_INSET = 'bottom-[calc(var(--dock-height)+12px)]'
 

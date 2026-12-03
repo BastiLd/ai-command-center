@@ -15,8 +15,11 @@ import {
   renameSync,
   rmSync,
   statSync,
+  writeFileSync,
 } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { createInterface } from 'node:readline/promises'
+import { openBackup } from './lib/backup-format.mjs'
 import { dataPaths, isInOneDrive, localDir, projectRoot, resolveDataDir } from './lib/paths.mjs'
 
 const ROOT = projectRoot()
@@ -328,6 +331,30 @@ async function status() {
   say(`Daten: ${p.dataDir}`)
 }
 
+/** Restores an encrypted .accbak bundle (server must be stopped). Old files are kept as *.before-restore. */
+async function restore(argv) {
+  const file = argv[0]
+  if (!file || !existsSync(file)) fail('Aufruf: node scripts/launcher.mjs restore <datei.accbak>')
+  const p = paths()
+  if (await runningServer(p)) fail('Der Server läuft – zuerst stop.bat ausführen.')
+  let pass = process.env.ACC_BACKUP_PASSPHRASE
+  if (!pass) {
+    const rl = createInterface({ input: process.stdin, output: process.stdout })
+    pass = await rl.question('Backup-Passphrase: ')
+    rl.close()
+  }
+  const { createdAt, masterKey, db } = openBackup(readFileSync(file), pass)
+  mkdirSync(p.dbDir, { recursive: true })
+  mkdirSync(p.keysDir, { recursive: true })
+  const suffix = `.before-restore-${Date.now()}`
+  for (const f of [p.dbFile, `${p.dbFile}-wal`, `${p.dbFile}-shm`, p.masterKeyFile]) {
+    if (existsSync(f)) renameSync(f, f + suffix)
+  }
+  writeFileSync(p.dbFile, db)
+  writeFileSync(p.masterKeyFile, masterKey.toString('base64'), { mode: 0o600 })
+  say(`Wiederhergestellt (Stand ${createdAt}). Alte Dateien: *${suffix}`)
+}
+
 const [command = 'start', ...rest] = process.argv.slice(2)
 switch (command) {
   case 'start':
@@ -346,12 +373,15 @@ switch (command) {
   case 'setup':
     setup()
     break
+  case 'restore':
+    await restore(rest)
+    break
   case 'npm':
     checkNode()
     npmDeps(rest)
     break
   default:
     fail(
-      `Unbekannter Befehl "${command}". Erlaubt: start | stop | restart | status | setup | npm …`,
+      `Unbekannter Befehl "${command}". Erlaubt: start | stop | restart | status | setup | restore <datei> | npm …`,
     )
 }

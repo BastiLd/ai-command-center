@@ -9,6 +9,7 @@ import { Toaster } from './shell/Toaster'
 import { ShellRouter } from './shell/Shells'
 import { ShellSwitcher } from './shell/ShellSwitcher'
 import { TopBar } from './shell/TopBar'
+import { TopBarExtras } from './shell/TopBarExtras'
 import { useGlobalShortcuts } from './shell/useGlobalShortcuts'
 
 export function App() {
@@ -23,7 +24,7 @@ export function App() {
     <>
       <Backdrop />
       <div className="relative z-10 flex h-full flex-col">
-        <TopBar slots={{ left: <ShellSwitcher /> }} />
+        <TopBar slots={{ left: <ShellSwitcher />, right: <TopBarExtras /> }} />
         <ShellRouter />
       </div>
       <CommandPalette />

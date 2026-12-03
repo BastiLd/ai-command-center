@@ -42,7 +42,10 @@ export function toolRoutes(runner: ToolRunner) {
 
 const KEY_NAME = /^[a-z0-9_-]{2,40}$/
 
-export function keyRoutes(vault: Vault) {
+export function keyRoutes(
+  vault: Vault,
+  onAudit?: (action: string, detail: Record<string, unknown>) => void,
+) {
   return new Hono()
     .get('/', (c) => c.json(vault.list()))
     .put('/:name', async (c) => {
@@ -53,12 +56,15 @@ export function keyRoutes(vault: Vault) {
         .safeParse(await c.req.json().catch(() => null))
       if (!body.success) return apiError(c, 400, 'bad_request', 'Expected { value }')
       vault.set(name, body.data.value.trim())
+      onAudit?.('key.set', { name })
       return c.json({ ok: true })
     })
     .delete('/:name', (c) => {
       const name = c.req.param('name')
       if (!KEY_NAME.test(name)) return apiError(c, 400, 'bad_name', 'Invalid key name')
-      return c.json({ ok: vault.delete(name) })
+      const ok = vault.delete(name)
+      if (ok) onAudit?.('key.delete', { name })
+      return c.json({ ok })
     })
 }
 
@@ -67,7 +73,8 @@ function netError(c: Context, err: unknown) {
   throw err
 }
 
-export function netRoutes() {
+export function netRoutes(onAudit?: (action: string, detail: Record<string, unknown>) => void) {
+  const log = (action: string, host: string) => onAudit?.(action, { host })
   return new Hono()
     .get('/capabilities', (c) => c.json({ nmap: !!nmapAvailable(), platform: process.platform }))
     .post('/ping', async (c) => {
@@ -76,6 +83,7 @@ export function netRoutes() {
         .safeParse(await c.req.json().catch(() => null))
       if (!b.success) return apiError(c, 400, 'bad_request', 'Expected { host }')
       try {
+        log('net.ping', b.data.host)
         return c.json(await ping(b.data.host, b.data.count))
       } catch (e) {
         return netError(c, e)
@@ -87,6 +95,7 @@ export function netRoutes() {
         .safeParse(await c.req.json().catch(() => null))
       if (!b.success) return apiError(c, 400, 'bad_request', 'Expected { host, ports[] }')
       try {
+        log('net.ports', b.data.host)
         return c.json(await checkPorts(b.data.host, b.data.ports))
       } catch (e) {
         return netError(c, e)
@@ -98,6 +107,7 @@ export function netRoutes() {
         .safeParse(await c.req.json().catch(() => null))
       if (!b.success) return apiError(c, 400, 'bad_request', 'Expected { mac }')
       try {
+        log('net.wol', b.data.mac)
         return c.json(await wakeOnLan(b.data.mac, b.data.broadcast))
       } catch (e) {
         return netError(c, e)
@@ -109,6 +119,7 @@ export function netRoutes() {
         .safeParse(await c.req.json().catch(() => null))
       if (!b.success) return apiError(c, 400, 'bad_request', 'Expected { host, profile? }')
       try {
+        log('net.nmap', b.data.host)
         return c.json(await nmap(b.data.host, (b.data.profile ?? 'quick') as NmapProfile))
       } catch (e) {
         return netError(c, e)

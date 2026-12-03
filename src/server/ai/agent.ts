@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import Anthropic from '@anthropic-ai/sdk'
 import type { Db } from '../db'
+import { audit } from '../data/audit'
 import { kvGet } from '../kv'
 import type { Logger } from '../logger'
 import type { ToolRunner } from '../tools/runner'
@@ -271,6 +272,7 @@ export async function runChat(
       }
     }
     emit({ type: 'tool_start', id, name, input: realInput })
+    if (name !== 'run_lookup') audit(db, 'ai', `tool.${name}`, { kind, mode: settings.mode })
     const out = await executeAiTool(name, realInput, { runner: deps.runner, db })
     if (out.clientAction) emit({ type: 'client_action', action: out.clientAction })
     emit({ type: 'tool_result', id, name, ok: out.ok, preview: out.content.slice(0, 400) })

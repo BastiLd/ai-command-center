@@ -288,3 +288,25 @@
   filter: blur(5px);
   transition: filter var(--dur-1) linear;
 }
+
+/* ── Print (case reports → PDF via the browser's print dialog) ── */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .acc-print,
+  .acc-print * {
+    visibility: visible;
+    filter: none !important;
+  }
+
+  .acc-print {
+    position: fixed;
+    inset: 0;
+    overflow: visible;
+    background: white;
+    color: black;
+    font-size: 11pt;
+  }
+}

@@ -194,6 +194,7 @@ export async function executeAiTool(
           String(input.op),
           String(input.input),
           (input.params as Record<string, unknown>) ?? {},
+          { source: 'ai' },
         )
         const text = JSON.stringify(r.data)
         return {

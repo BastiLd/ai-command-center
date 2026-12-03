@@ -139,3 +139,44 @@ test('AI chat explains a missing API key', async ({ page }) => {
   await page.keyboard.press('Enter')
   await expect(page.getByTestId('ai-message').last()).toContainText('Anthropic-API-Schlüssel')
 })
+
+test('case files: add an indicator and export Markdown', async ({ page }) => {
+  await page.goto('/')
+  await openApp(page, 'fallakten')
+  await page.getByLabel('Neue Fallakte …').fill('E2E-Fall')
+  await page.keyboard.press('Enter')
+  await page.getByLabel('Indikator hinzufügen (IP, Domain, Hash …)').fill('evil[.]example')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('[data-window="cases"]')).toContainText('evil.example')
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Markdown' }).click()
+  expect((await download).suggestedFilename()).toBe('E2E-Fall.md')
+})
+
+test('audit log chain verifies after a key change', async ({ page, request }) => {
+  await request.put('/api/keys/shodan', {
+    data: { value: 'abcdefghijkl' },
+    headers: { 'X-ACC-Request': '1' },
+  })
+  await page.goto('/')
+  await openApp(page, 'protokoll')
+  await expect(page.locator('[data-window="audit"]')).toContainText('Kette intakt')
+  await expect(page.locator('[data-window="audit"]')).toContainText('key.set')
+})
+
+test('theme editor applies a custom accent before first paint', async ({ page }) => {
+  await page.goto('/')
+  await openApp(page, 'theme-editor')
+  await page.getByTestId('theme-apply').click()
+  await page.reload()
+  const accent = await page.evaluate(() =>
+    document.documentElement.style.getPropertyValue('--accent'),
+  )
+  expect(accent).toContain('oklch')
+})
+
+test('presentation mode blurs sensitive values', async ({ page }) => {
+  await page.goto('/')
+  await page.getByTestId('toggle-presentation').click()
+  await expect(page.locator('html')).toHaveAttribute('data-presentation', 'on')
+})
