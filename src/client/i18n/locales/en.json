@@ -13,23 +13,66 @@
     "edition": {
       "full": "Full",
       "lite": "Lite"
-    }
+    },
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "reset": "Reset",
+    "run": "Run",
+    "open": "Open",
+    "search": "Search",
+    "refresh": "Refresh",
+    "add": "Add",
+    "edit": "Edit",
+    "none": "–",
+    "yes": "Yes",
+    "no": "No",
+    "result": "Result",
+    "source": "Source",
+    "details": "Details"
   },
   "shell": {
     "topbar": {
       "nextTheme": "Next theme",
       "language": "Switch language",
-      "openSettings": "Open settings"
+      "openSettings": "Open settings",
+      "workspaces": "Workspaces"
     },
     "desktop": {
       "label": "Desktop",
       "apps": "Apps",
-      "empty": "Open an app from the icons on the left. Moving, snapping and tiling arrive in phase 1."
+      "empty": "Open apps from the dock below or the command palette (Ctrl+K). Drag windows, snap them to edges or let them tile automatically.",
+      "workspace": "Workspace {{n}}"
     },
     "window": {
       "close": "Close window",
       "loading": "Loading app …",
-      "failed": "The app could not be loaded."
+      "failed": "The app could not be loaded.",
+      "minimize": "Minimize",
+      "maximize": "Maximize",
+      "restore": "Restore",
+      "popout": "Open in its own window (e.g. second monitor)"
+    },
+    "dock": {
+      "label": "Dock",
+      "allApps": "All apps",
+      "unpinnedHint": "right-click to pin"
+    },
+    "palette": {
+      "label": "Command palette",
+      "placeholder": "Search, open an app, paste an IP/domain/hash …",
+      "placeholderApps": "Search apps …",
+      "empty": "Nothing found.",
+      "groups": {
+        "apps": "Apps",
+        "window": "Window",
+        "workspace": "Workspace",
+        "layouts": "Layouts",
+        "settings": "Settings",
+        "input": "Detected input",
+        "shell": "Interface",
+        "ai": "AI"
+      }
     }
   },
   "settings": {
@@ -45,6 +88,26 @@
     "languages": {
       "de": "Deutsch",
       "en": "English"
+    },
+    "shortcuts": "Keyboard shortcuts",
+    "shortcutsHint": "Click a shortcut and press the new key combination. Esc cancels.",
+    "pressKeys": "Press keys …",
+    "actions": {
+      "palette": "Command palette",
+      "snapLeft": "Snap left",
+      "snapRight": "Snap right",
+      "maximize": "Maximize",
+      "minimize": "Minimize",
+      "closeWindow": "Close window",
+      "cycleWindows": "Cycle windows",
+      "toggleTiling": "Toggle tiling",
+      "workspace1": "Workspace 1",
+      "workspace2": "Workspace 2",
+      "workspace3": "Workspace 3",
+      "workspace4": "Workspace 4",
+      "presentation": "Presentation mode",
+      "shellNext": "Next interface",
+      "aiMode": "Switch AI mode (in chat)"
     }
   },
   "apps": {
@@ -78,6 +141,67 @@
       "platform": "Platform",
       "uptime": "Uptime",
       "liteNote": "The lite edition runs entirely in the browser: local tools, deep links and keyless services. No AI, no API keys."
+    },
+    "layouts": {
+      "title": "Layouts",
+      "description": "Save, load and export window arrangements",
+      "namePlaceholder": "Name for the current layout",
+      "saveCurrent": "Save current",
+      "defaultName": "My layout",
+      "saved": "Layout “{{name}}” saved",
+      "builtin": "Template",
+      "custom": "Custom",
+      "windows_one": "{{count}} window",
+      "windows_other": "{{count}} windows",
+      "tiling": "tiled",
+      "apply": "Load",
+      "export": "Export (JSON)",
+      "import": "Import",
+      "imported_one": "{{count}} layout imported",
+      "imported_other": "{{count}} layouts imported",
+      "importFailed": "Import failed – not a valid layout file.",
+      "hint": "Layouts store positions relative to the screen size, so they adapt to other monitors. Loading replaces the windows in the current workspace."
+    }
+  },
+  "commands": {
+    "window": {
+      "snapLeft": "Snap window left",
+      "snapRight": "Snap window right",
+      "maximize": "Maximize / restore window",
+      "minimize": "Minimize window",
+      "close": "Close window",
+      "moveTo1": "Move window to workspace 1",
+      "moveTo2": "Move window to workspace 2",
+      "moveTo3": "Move window to workspace 3",
+      "moveTo4": "Move window to workspace 4"
+    },
+    "workspace": {
+      "goto": "Go to workspace {{n}}",
+      "tilingOn": "Tile automatically",
+      "tilingOff": "Free windows (tiling off)",
+      "masterStack": "Tiling: master + stack",
+      "grid": "Tiling: grid",
+      "columns": "Tiling: columns",
+      "closeAll": "Close all windows in workspace"
+    },
+    "layout": {
+      "apply": "Load layout: {{name}}",
+      "manage": "Manage layouts …"
+    },
+    "settings": {
+      "theme": "Theme: {{name}}",
+      "language": "Switch language (DE/EN)",
+      "motion": "Motion: {{level}}"
+    }
+  },
+  "layouts": {
+    "builtin": {
+      "phishing": "Phishing check",
+      "security": "Own security check",
+      "osint": "OSINT research",
+      "homelab": "Homelab control",
+      "flights": "Flight radar",
+      "morning": "Morning check"
     }
   }
 }

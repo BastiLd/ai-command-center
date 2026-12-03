@@ -215,3 +215,30 @@
 .acc-window-in {
   animation: acc-window-in var(--dur-2) var(--ease-out);
 }
+
+/* ── Window engine ── */
+.acc-window {
+  transition:
+    left var(--dur-2) var(--ease-out),
+    top var(--dur-2) var(--ease-out),
+    width var(--dur-2) var(--ease-out),
+    height var(--dur-2) var(--ease-out),
+    border-color var(--dur-1) linear;
+}
+
+.acc-window[data-noanim],
+[data-dragging] .acc-window {
+  transition: none;
+}
+
+[data-dragging] {
+  cursor: grabbing;
+}
+
+[data-dragging] iframe {
+  pointer-events: none;
+}
+
+[data-motion='off'] .acc-window-in {
+  animation: none;
+}

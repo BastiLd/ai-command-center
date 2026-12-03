@@ -6,3 +6,10 @@ afterEach(() => {
   cleanup()
   localStorage.clear()
 })
+
+// jsdom lacks ResizeObserver
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+} as unknown as typeof ResizeObserver

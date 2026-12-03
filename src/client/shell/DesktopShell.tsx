@@ -1,52 +1,93 @@
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { EDITION } from '@/client/lib/edition'
-import { useWindows } from '@/client/os/windows'
-import { appsForEdition } from '@/client/registry'
+import { COMPACT_QUERY, useMediaQuery } from '@/client/lib/useMediaQuery'
+import { zoneRect } from '@/client/os/geometry'
+import { shellGap, useWindows, visibleRects } from '@/client/os/windows'
 import { Window } from './Window'
 
-export function DesktopShell() {
+/** Free / snapping / tiling window area. `insetLeft` is used by the hybrid shell. */
+export function DesktopShell({ className }: { className?: string }) {
   const { t } = useTranslation()
+  const areaRef = useRef<HTMLDivElement>(null)
   const windows = useWindows((s) => s.windows)
   const focusOrder = useWindows((s) => s.focusOrder)
-  const open = useWindows((s) => s.open)
-  const apps = appsForEdition(EDITION)
-  const activeId = focusOrder.at(-1)
+  const workspaces = useWindows((s) => s.workspaces)
+  const active = useWindows((s) => s.active)
+  const area = useWindows((s) => s.area)
+  const preview = useWindows((s) => s.snapPreview)
+  const compact = useMediaQuery(COMPACT_QUERY)
+
+  useLayoutEffect(() => {
+    const el = areaRef.current
+    if (!el) return
+    const update = () => useWindows.getState().setArea({ w: el.clientWidth, h: el.clientHeight })
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  // Keep focus on a visible window when switching workspaces.
+  useEffect(() => {
+    const s = useWindows.getState()
+    const top = [...s.focusOrder].reverse().find((id) => {
+      const w = s.windows.find((x) => x.id === id)
+      return w && w.workspace === active && !w.minimized
+    })
+    if (top && s.focusOrder.at(-1) !== top) s.focus(top)
+  }, [active])
+
+  const gap = shellGap()
+  const rects = visibleRects({ windows, workspaces, area, focusOrder }, active, gap)
+  const tiling = workspaces[active]?.tiling ?? false
+  const visible = windows.filter((w) => w.workspace === active && !w.minimized)
+  const activeId = [...focusOrder].reverse().find((id) => visible.some((w) => w.id === id))
 
   return (
-    <main className="relative min-h-0 flex-1" aria-label={t('shell.desktop.label')}>
-      <nav
-        aria-label={t('shell.desktop.apps')}
-        className="chrome-ui absolute top-3 left-3 z-0 flex flex-col gap-1"
-      >
-        {apps.map((app) => {
-          const Icon = app.icon
-          return (
-            <button
-              key={app.id}
-              type="button"
-              data-testid={`launch-${app.id}`}
-              onClick={() => open(app.id)}
-              title={t(app.descriptionKey)}
-              className="group flex w-22 flex-col items-center gap-1.5 rounded-tile p-2 text-center text-xs text-fg-2 hover:bg-surface-glass hover:text-fg focus-visible:bg-surface-glass"
-            >
-              <span className="grid size-11 place-items-center rounded-tile border border-line bg-surface-2 shadow-window transition-transform duration-(--dur-2) ease-(--ease-out) group-hover:-translate-y-0.5">
-                <Icon className="size-5 text-accent-text" aria-hidden />
-              </span>
-              <span className="leading-tight">{t(app.titleKey)}</span>
-            </button>
-          )
-        })}
-      </nav>
-
-      {windows.length === 0 && (
-        <p className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-[13px] text-fg-3">
-          {t('shell.desktop.empty')}
-        </p>
+    <main
+      ref={areaRef}
+      className={className ?? 'relative min-h-0 flex-1'}
+      aria-label={t('shell.desktop.label')}
+      data-workspace={active}
+      data-tiling={tiling || undefined}
+    >
+      {visible.length === 0 && (
+        <div className="pointer-events-none absolute inset-0 grid place-items-center p-6 text-center">
+          <div className="max-w-sm">
+            <p className="text-[15px] font-medium text-fg-2">
+              {t('shell.desktop.workspace', { n: active + 1 })}
+            </p>
+            <p className="mt-1 text-[13px] text-fg-3">{t('shell.desktop.empty')}</p>
+          </div>
+        </div>
       )}
 
-      {windows.map((w) => (
-        <Window key={w.id} win={w} z={10 + focusOrder.indexOf(w.id)} active={w.id === activeId} />
-      ))}
+      {preview && !tiling && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute rounded-window border border-accent bg-accent-subtle transition-all duration-(--dur-1)"
+          style={(() => {
+            const r = zoneRect(preview, area, gap)
+            return { left: r.x, top: r.y, width: r.w, height: r.h, zIndex: 9000 }
+          })()}
+        />
+      )}
+
+      {visible.map((w) => {
+        const r = rects[w.id]
+        if (!r) return null
+        return (
+          <Window
+            key={w.id}
+            win={w}
+            rect={r}
+            z={10 + focusOrder.indexOf(w.id)}
+            active={w.id === activeId}
+            tiling={tiling}
+            compact={compact}
+          />
+        )
+      })}
     </main>
   )
 }

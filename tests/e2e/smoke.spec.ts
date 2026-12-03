@@ -1,4 +1,10 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+
+async function openApp(page: Page, query: string) {
+  await page.getByTestId('open-palette').click()
+  await page.getByTestId('palette-input').fill(query)
+  await page.keyboard.press('Enter')
+}
 
 test('desktop loads with security headers and no console errors', async ({ page }) => {
   const errors: string[] = []
@@ -9,12 +15,13 @@ test('desktop loads with security headers and no console errors', async ({ page 
   expect(res?.headers()['content-security-policy']).toContain("script-src 'self'")
   await expect(page.getByTestId('edition-badge')).toHaveText('Vollversion')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'graphite')
+  await expect(page.getByTestId('dock-settings')).toBeVisible()
   expect(errors).toEqual([])
 })
 
 test('theme and language persist across reloads', async ({ page }) => {
   await page.goto('/')
-  await page.getByTestId('launch-settings').click()
+  await page.getByTestId('dock-settings').click()
   await page.getByTestId('theme-daylight').click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'daylight')
   await page.getByTestId('toggle-language').click()
@@ -28,15 +35,56 @@ test('theme and language persist across reloads', async ({ page }) => {
 
 test('hash app computes SHA-256 locally', async ({ page }) => {
   await page.goto('/')
-  await page.getByTestId('launch-hash').click()
-  await page.getByRole('textbox').fill('abc')
+  await openApp(page, 'hash')
+  await page.getByRole('textbox', { name: 'Text' }).fill('abc')
   await expect(page.getByTestId('hash-SHA-256')).toHaveText(
     'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
   )
 })
 
+test('windows drag, snap to the left edge and survive a reload', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await openApp(page, 'über')
+  const win = page.locator('[data-window="about"]')
+  await expect(win).toBeVisible()
+  const title = win.locator('header')
+  const box = (await title.boundingBox())!
+  await page.mouse.move(box.x + 60, box.y + 10)
+  await page.mouse.down()
+  await page.mouse.move(400, 300, { steps: 5 })
+  await page.mouse.move(2, 400, { steps: 8 })
+  await page.mouse.up()
+  await expect.poll(async () => (await win.boundingBox())?.x ?? -1).toBeLessThan(20)
+  const snapped = (await win.boundingBox())!
+  expect(snapped.width).toBeGreaterThan(600)
+
+  await page.waitForTimeout(600) // session is saved debounced
+  await page.reload()
+  await expect(page.locator('[data-window="about"]')).toBeVisible()
+})
+
+test('tiling arranges windows side by side', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto('/')
+  await openApp(page, 'hash')
+  await openApp(page, 'layouts')
+  await page.getByTestId('toggle-tiling').click()
+  const rects = async () => ({
+    a: (await page.locator('[data-window="hash"]').boundingBox())!,
+    b: (await page.locator('[data-window="layouts"]').boundingBox())!,
+  })
+  // windows animate into their tiles
+  await expect
+    .poll(async () => {
+      const { a, b } = await rects()
+      return Math.abs(a.y - b.y) < 2 && a.x + a.width <= b.x
+    })
+    .toBe(true)
+})
+
 test('about app reaches the backend', async ({ page }) => {
   await page.goto('/')
-  await page.getByTestId('launch-about').click()
+  await openApp(page, 'über')
   await expect(page.getByRole('dialog', { name: 'Über' })).toContainText('erreichbar')
 })

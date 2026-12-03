@@ -78,3 +78,25 @@ export function syncDocumentWithSettings(): void {
   document.documentElement.lang = locale
   document.documentElement.dataset.motion = motion
 }
+
+/** Keeps pop-out windows (other monitors) in sync with theme / language / motion changes. */
+export function watchSettingsFromOtherWindows(): void {
+  window.addEventListener('storage', (e) => {
+    if (e.key !== SETTINGS_KEY) return
+    const { theme, locale, motion } = parseSettings(e.newValue)
+    const s = useSettings.getState()
+    if (s.theme !== theme) {
+      applyTheme(theme)
+      useSettings.setState({ theme })
+    }
+    if (s.locale !== locale) {
+      document.documentElement.lang = locale
+      void i18n.changeLanguage(locale)
+      useSettings.setState({ locale })
+    }
+    if (s.motion !== motion) {
+      document.documentElement.dataset.motion = motion
+      useSettings.setState({ motion })
+    }
+  })
+}

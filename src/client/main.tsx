@@ -7,15 +7,22 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { EDITION } from './lib/edition'
-import { syncDocumentWithSettings } from './os/settings'
+import { registerCoreCommands } from './os/core-commands'
+import { syncDocumentWithSettings, watchSettingsFromOtherWindows } from './os/settings'
+import { PopoutShell } from './shell/PopoutShell'
 
 document.documentElement.dataset.edition = EDITION
 syncDocumentWithSettings()
+watchSettingsFromOtherWindows()
+registerCoreCommands()
+
+const params = new URLSearchParams(location.search)
+const popout = params.get('popout')
 
 const root = document.getElementById('root')
 if (!root) throw new Error('#root missing')
 createRoot(root).render(
   <StrictMode>
-    <App />
+    {popout ? <PopoutShell appId={popout} input={params.get('input') ?? undefined} /> : <App />}
   </StrictMode>,
 )

@@ -13,23 +13,66 @@
     "edition": {
       "full": "Vollversion",
       "lite": "Lite"
-    }
+    },
+    "delete": "Löschen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "reset": "Zurücksetzen",
+    "run": "Ausführen",
+    "open": "Öffnen",
+    "search": "Suchen",
+    "refresh": "Aktualisieren",
+    "add": "Hinzufügen",
+    "edit": "Bearbeiten",
+    "none": "–",
+    "yes": "Ja",
+    "no": "Nein",
+    "result": "Ergebnis",
+    "source": "Quelle",
+    "details": "Details"
   },
   "shell": {
     "topbar": {
       "nextTheme": "Nächstes Theme",
       "language": "Sprache wechseln",
-      "openSettings": "Einstellungen öffnen"
+      "openSettings": "Einstellungen öffnen",
+      "workspaces": "Arbeitsbereiche"
     },
     "desktop": {
       "label": "Desktop",
       "apps": "Apps",
-      "empty": "Öffne eine App über die Symbole links. Verschieben, Einrasten und Kacheln kommen in Phase 1."
+      "empty": "Öffne Apps über das Dock unten oder die Befehlspalette (Strg+K). Fenster lassen sich ziehen, an Kanten einrasten oder automatisch kacheln.",
+      "workspace": "Arbeitsbereich {{n}}"
     },
     "window": {
       "close": "Fenster schließen",
       "loading": "App wird geladen …",
-      "failed": "Die App konnte nicht geladen werden."
+      "failed": "Die App konnte nicht geladen werden.",
+      "minimize": "Minimieren",
+      "maximize": "Maximieren",
+      "restore": "Wiederherstellen",
+      "popout": "In eigenem Fenster öffnen (z.B. zweiter Monitor)"
+    },
+    "dock": {
+      "label": "Dock",
+      "allApps": "Alle Apps",
+      "unpinnedHint": "Rechtsklick zum Anheften"
+    },
+    "palette": {
+      "label": "Befehlspalette",
+      "placeholder": "Suchen, App öffnen, IP/Domain/Hash einfügen …",
+      "placeholderApps": "App suchen …",
+      "empty": "Nichts gefunden.",
+      "groups": {
+        "apps": "Apps",
+        "window": "Fenster",
+        "workspace": "Arbeitsbereich",
+        "layouts": "Layouts",
+        "settings": "Einstellungen",
+        "input": "Erkannte Eingabe",
+        "shell": "Oberfläche",
+        "ai": "KI"
+      }
     }
   },
   "settings": {
@@ -45,6 +88,26 @@
     "languages": {
       "de": "Deutsch",
       "en": "English"
+    },
+    "shortcuts": "Tastenkürzel",
+    "shortcutsHint": "Klicke auf ein Kürzel und drücke die neue Tastenkombination. Esc bricht ab.",
+    "pressKeys": "Tasten drücken …",
+    "actions": {
+      "palette": "Befehlspalette",
+      "snapLeft": "Links einrasten",
+      "snapRight": "Rechts einrasten",
+      "maximize": "Maximieren",
+      "minimize": "Minimieren",
+      "closeWindow": "Fenster schließen",
+      "cycleWindows": "Fenster wechseln",
+      "toggleTiling": "Kacheln an/aus",
+      "workspace1": "Arbeitsbereich 1",
+      "workspace2": "Arbeitsbereich 2",
+      "workspace3": "Arbeitsbereich 3",
+      "workspace4": "Arbeitsbereich 4",
+      "presentation": "Präsentationsmodus",
+      "shellNext": "Nächste Oberfläche",
+      "aiMode": "KI-Modus wechseln (im Chat)"
     }
   },
   "apps": {
@@ -78,6 +141,67 @@
       "platform": "Plattform",
       "uptime": "Laufzeit",
       "liteNote": "Die Lite-Version läuft komplett im Browser: lokale Werkzeuge, Deep-Links und schlüssellose Dienste. Keine KI, keine API-Schlüssel."
+    },
+    "layouts": {
+      "title": "Layouts",
+      "description": "Fensteranordnungen speichern, laden, exportieren",
+      "namePlaceholder": "Name für das aktuelle Layout",
+      "saveCurrent": "Aktuelles speichern",
+      "defaultName": "Mein Layout",
+      "saved": "Layout „{{name}}“ gespeichert",
+      "builtin": "Vorlage",
+      "custom": "Eigenes",
+      "windows_one": "{{count}} Fenster",
+      "windows_other": "{{count}} Fenster",
+      "tiling": "gekachelt",
+      "apply": "Laden",
+      "export": "Exportieren (JSON)",
+      "import": "Importieren",
+      "imported_one": "{{count}} Layout importiert",
+      "imported_other": "{{count}} Layouts importiert",
+      "importFailed": "Import fehlgeschlagen – keine gültige Layout-Datei.",
+      "hint": "Layouts speichern Positionen relativ zur Bildschirmgröße und passen sich daher an andere Monitore an. Laden ersetzt die Fenster im aktuellen Arbeitsbereich."
+    }
+  },
+  "commands": {
+    "window": {
+      "snapLeft": "Fenster links einrasten",
+      "snapRight": "Fenster rechts einrasten",
+      "maximize": "Fenster maximieren / wiederherstellen",
+      "minimize": "Fenster minimieren",
+      "close": "Fenster schließen",
+      "moveTo1": "Fenster nach Arbeitsbereich 1",
+      "moveTo2": "Fenster nach Arbeitsbereich 2",
+      "moveTo3": "Fenster nach Arbeitsbereich 3",
+      "moveTo4": "Fenster nach Arbeitsbereich 4"
+    },
+    "workspace": {
+      "goto": "Zu Arbeitsbereich {{n}}",
+      "tilingOn": "Automatisch kacheln",
+      "tilingOff": "Freie Fenster (Kacheln aus)",
+      "masterStack": "Kacheln: Haupt + Stapel",
+      "grid": "Kacheln: Raster",
+      "columns": "Kacheln: Spalten",
+      "closeAll": "Alle Fenster im Arbeitsbereich schließen"
+    },
+    "layout": {
+      "apply": "Layout laden: {{name}}",
+      "manage": "Layouts verwalten …"
+    },
+    "settings": {
+      "theme": "Theme: {{name}}",
+      "language": "Sprache wechseln (DE/EN)",
+      "motion": "Bewegung: {{level}}"
+    }
+  },
+  "layouts": {
+    "builtin": {
+      "phishing": "Phishing-Check",
+      "security": "Eigener Sicherheits-Check",
+      "osint": "OSINT-Recherche",
+      "homelab": "Homelab-Leitstand",
+      "flights": "Flugradar",
+      "morning": "Morgen-Check"
     }
   }
 }
